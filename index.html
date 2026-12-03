@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AK BARBER — نظام الطابور الحي والحجز الذكي | النصيرات</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel & Montserrat + Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090E',
+            surface: '#0F141F',
+            surfaceElev: '#151C2B',
+            sapphire: {
+              DEFAULT: '#2563EB',
+              hover: '#3B82F6',
+              light: '#60A5FA'
+            },
+            platinum: {
+              100: '#F8FAFC',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              600: '#475569'
+            }
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            luxury: ['Cinzel', 'serif'],
+            brand: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =======================================================
+       ULTRA-REFINED MOBILE-FIRST LUXURY THEME
+       ======================================================= */
+    html, body {
+      background-color: #07090E;
+      color: #F8FAFC;
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide any injected hosting watermarks */
+    [data-nf-variant],
+    [src*="/.netlify/scripts/hud"],
+    iframe[src*="netlify"],
+    a[href*="netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Laptop / Wide Desktop Layout Mode (Pure CSS Grid, NO zoom/transform) */
+    html.laptop-mode .ak-container { max-width: 1180px !important; }
+    html.laptop-mode #wizard-barbers-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 0.9rem !important;
+    }
+    html.laptop-mode #wizard-services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 0.85rem !important;
+    }
+    html.laptop-mode #admin-queue-list {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.85rem !important;
+    }
+    html.laptop-mode .laptop-hide-mobile { display: none !important; }
+
+    /* Hide scrollbars on sleek strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Prevent iOS zoom */
+    input, select, textarea { font-size: 14px !important; }
+
+    /* Brushed Platinum Text */
+    .text-silver-luxury {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 80%, #F8FAFC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sleek Luxury Card */
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(19, 25, 38, 0.96) 0%, rgba(13, 18, 28, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Subtle Ambient Glow */
+    .ambient-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(7, 9, 14, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =======================================================
+       APPROVED CUSTOM AK LOGO ANIMATIONS
+       ======================================================= */
+    .logo-quiff-sway {
+      transform-origin: 95px 52px;
+      animation: quiffOrganicSway 3.4s ease-in-out infinite;
+    }
+    @keyframes quiffOrganicSway {
+      0%, 100% { transform: rotate(0deg) skewX(0deg) scaleY(1); }
+      35% { transform: rotate(4deg) skewX(-3deg) scaleY(1.02); }
+      70% { transform: rotate(1.5deg) skewX(-1deg) scaleY(1.01); }
+    }
+    .logo-dryer-float {
+      transform-origin: 48px 46px;
+      animation: dryerGentleBreath 3.4s ease-in-out infinite;
+    }
+    @keyframes dryerGentleBreath {
+      0%, 100% { transform: translate(0, 0) rotate(-14deg); }
+      50% { transform: translate(1.2px, -0.8px) rotate(-12.5deg); }
+    }
+    .logo-air-stream-1 { stroke-dasharray: 22 44; stroke-dashoffset: 66; animation: logoAirFlow 1.7s linear infinite; }
+    .logo-air-stream-2 { stroke-dasharray: 18 46; stroke-dashoffset: 64; animation: logoAirFlow 1.7s linear infinite 0.35s; }
+    .logo-air-stream-3 { stroke-dasharray: 14 48; stroke-dashoffset: 62; animation: logoAirFlow 1.7s linear infinite 0.7s; }
+    @keyframes logoAirFlow {
+      0% { stroke-dashoffset: 66; opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.75; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .logo-metallic-sweep { animation: logoSheenSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes logoSheenSweep {
+      0%, 22% { transform: translateX(-180px) skewX(-24deg); opacity: 0; }
+      44% { opacity: 0.92; }
+      66%, 100% { transform: translateX(220px) skewX(-24deg); opacity: 0; }
+    }
+    .logo-slash-glint { stroke-dasharray: 260; stroke-dashoffset: 0; animation: logoSlashTrace 4.8s ease-in-out infinite; }
+    @keyframes logoSlashTrace {
+      0% { stroke-dashoffset: 260; opacity: 0.35; }
+      35%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.85; }
+    }
+
+    /* Gallery Mini Scene Animations */
+    .anim-blade-glint { animation: glintMove 3.2s ease-in-out infinite; }
+    @keyframes glintMove { 0%, 100% { transform: translateX(-6px); opacity: 0.45; } 50% { transform: translateX(6px); opacity: 0.95; } }
+    .anim-air-stream { stroke-dasharray: 36; stroke-dashoffset: 72; animation: airStream 1.8s linear infinite; }
+    @keyframes airStream { to { stroke-dashoffset: 0; } }
+    .anim-steam-rise { animation: steamSoft 3s ease-in-out infinite; }
+    @keyframes steamSoft { 0% { transform: translateY(8px); opacity: 0; } 45% { opacity: 0.65; } 100% { transform: translateY(-14px); opacity: 0; } }
+
+    /* Step & Modal Transitions */
+    .fade-slide { animation: fadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ticket Notches */
+    .ticket-notch-l, .ticket-notch-r {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #07090E;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket-notch-l { left: -10px; }
+    .ticket-notch-r { right: -10px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sapphire selection:text-white pb-20 md:pb-10">
+
+  <!-- Calm Ambient Glows -->
+  <div class="ambient-glow -top-32 -right-24"></div>
+  <div class="ambient-glow bottom-0 -left-32"></div>
+
+  <!-- Live Top Push Banner -->
+  <div id="push-alert-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-[130] hidden w-[92%] max-w-md">
+    <div class="fade-slide rounded-2xl bg-surfaceElev/95 backdrop-blur-2xl border border-sapphire/50 shadow-2xl p-3 flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-sapphire/20 border border-sapphire/40 flex items-center justify-center text-sapphire-light text-xs shrink-0">
+        <i class="fa-solid fa-bell"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-black text-sapphire-light">تنبيه AK BARBER</span>
+          <span class="text-[9.5px] text-platinum-400">الآن</span>
+        </div>
+        <p id="push-alert-text" class="text-[11px] font-bold text-white mt-0.5 leading-snug"></p>
+      </div>
+      <button type="button" onclick="hidePushBanner()" class="text-platinum-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-[125] w-[92%] max-w-sm flex flex-col gap-1.5 pointer-events-none"></div>
+
+  <!-- =======================================================
+       1. SLEEK COMPACT STICKY HEADER
+       ======================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/[0.07]">
+    <div class="ak-container max-w-4xl mx-auto px-3 sm:px-5">
+      <div class="flex items-center justify-between h-13 py-2 gap-2">
+
+        <!-- Brand + Compact Animated Logo (Tap 5 times quickly to open hidden Admin Panel) -->
+        <button type="button" onclick="handleLogoSecretTap()" class="flex items-center gap-2 text-right shrink-0 select-none group">
+          <div id="nav-logo-slot" class="w-11 h-8 shrink-0 flex items-center justify-center"></div>
+          <div class="leading-none">
+            <div dir="ltr" class="flex items-baseline gap-1">
+              <span class="font-luxury font-bold text-sm tracking-wider text-silver-luxury">AK</span>
+              <span class="font-brand font-extrabold text-[9px] tracking-[0.22em] text-platinum-300">BARBER</span>
+            </div>
+            <div id="header-shop-status" class="mt-1 flex items-center gap-1 text-[9.5px] font-bold"></div>
+          </div>
+        </button>
+
+        <!-- Actions: Laptop View Toggle + My Bookings / Admin -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="view-mode-btn"
+            onclick="toggleViewMode()"
+            class="h-8 px-2 sm:px-2.5 rounded-xl bg-surface border border-white/[0.09] hover:border-sapphire/50 text-platinum-300 hover:text-white text-[10px] font-bold flex items-center gap-1 transition active:scale-95"
+          >
+            <i id="view-mode-icon" class="fa-solid fa-laptop text-sapphire-light"></i>
+            <span id="view-mode-label" class="hidden sm:inline">عرض لابتوب</span>
+          </button>
+
+          <div id="header-auth-area" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop Closed Notice Strip -->
+    <div id="shop-closed-strip" class="hidden bg-red-950/90 border-t border-red-500/30 px-3 py-1.5 text-center">
+      <div class="flex items-center justify-center gap-1.5 text-[11px] font-bold text-red-200">
+        <i class="fa-solid fa-lock text-red-400"></i>
+        <span id="shop-closed-strip-msg">الصالون مغلق اليوم</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       2. COMPACT LUXURY HERO CARD (NON-BULKY, INSTANT CLARITY)
+       ======================================================= -->
+  <section class="relative z-10 ak-container max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-2">
+    <div class="luxury-card rounded-2xl p-3.5 sm:p-5 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-3">
+        <div class="space-y-1 flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hero-status-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-obsidian border border-white/[0.08] text-[10px] font-bold"></span>
+            <span id="cloud-live-pill" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[9.5px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>طابور حي سحابي</span>
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black text-silver-luxury leading-snug">احجز دورك في 30 ثانية</h1>
+          <p class="text-[11px] sm:text-xs text-platinum-400 leading-relaxed">
+            النصيرات &bull; اختر حلاقك وخدمتك واحصل على تذكرة دورك المباشرة بدون انتظار في المحل.
+          </p>
+        </div>
+
+        <!-- Refined Approved Animated Logo -->
+        <div id="hero-logo-slot" class="w-24 h-16 sm:w-36 sm:h-24 shrink-0 flex items-center justify-center"></div>
+      </div>
+
+      <!-- Compact Live Queue Telemetry Strip -->
+      <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/[0.07] text-center">
+        <div class="rounded-xl bg-obsidian/80 py-1.5 px-2 border border-white/[0.05]">
+          <div id="hero-avail-barbers" class="text-sm sm:text-base font-black text-white">7</div>
+          <div class="text-[9.5px] text-platinum-400 font-bold">حلاقين متاحين</div>
+        </div>
+        <div class="rounded-xl bg-obsidian/80 py-1.5 px-2 border border-white/[0.05]">
+          <div id="hero-total-waiting" class="text-sm sm:text-base font-black text-sapphire-light">0</div>
+          <div class="text-[9.5px] text-platinum-400 font-bold">بالانتظار الآن</div>
+        </div>
+        <div class="rounded-xl bg-obsidian/80 py-1.5 px-2 border border-white/[0.05]">
+          <div id="hero-avg-wait" class="text-sm sm:text-base font-black text-emerald-400">فوري</div>
+          <div class="text-[9.5px] text-platinum-400 font-bold">أقل انتظار</div>
+        </div>
+      </div>
+
+      <!-- Active User Ticket Quick-Resume Banner (Shown only if user has an active turn) -->
+      <div id="active-ticket-banner" class="hidden mt-3 p-2.5 rounded-xl bg-sapphire/15 border border-sapphire/40 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-sapphire text-white flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-ticket"></i>
+          </span>
+          <div class="min-w-0">
+            <div id="active-ticket-banner-title" class="text-[11px] font-black text-white truncate">لديك دور نشط الآن</div>
+            <div id="active-ticket-banner-sub" class="text-[10px] text-sapphire-light truncate"></div>
+          </div>
+        </div>
+        <button type="button" onclick="openMyActiveTicket()" class="h-7 px-3 rounded-lg bg-sapphire hover:bg-sapphire-hover text-white text-[10.5px] font-extrabold shrink-0">
+          عرض التذكرة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       3. GUIDED 3-STEP BOOKING WIZARD (ZERO REPETITION, CRYSTAL CLEAR)
+       ======================================================= -->
+  <main class="relative z-10 ak-container max-w-4xl mx-auto px-3 sm:px-5 pt-1 pb-6">
+
+    <!-- Stepper Progress Bar -->
+    <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface border border-white/[0.08] mb-3">
+      <button type="button" id="step-pill-1" onclick="goToStep(1)" class="h-9 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
+        <span class="w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center">1</span>
+        <span>الحلاق</span>
+      </button>
+      <button type="button" id="step-pill-2" onclick="goToStep(2)" class="h-9 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
+        <span class="w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center">2</span>
+        <span>الخدمة</span>
+      </button>
+      <button type="button" id="step-pill-3" onclick="goToStep(3)" class="h-9 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
+        <span class="w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center">3</span>
+        <span>التأكيد</span>
+      </button>
+    </div>
+
+    <!-- Wizard Container Card -->
+    <div class="relative luxury-card rounded-2xl p-3 sm:p-5 overflow-hidden">
+
+      <!-- CLOSED SHOP OVERLAY -->
+      <div id="booking-closed-overlay" class="hidden absolute inset-0 z-20 bg-obsidian/92 backdrop-blur-md flex-col items-center justify-center p-5 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-400 text-xl mb-2.5">
+          <i class="fa-solid fa-store-slash"></i>
+        </div>
+        <h3 class="text-base font-black text-white mb-1">الصالون مغلق حالياً</h3>
+        <p id="booking-closed-msg" class="text-xs text-platinum-300 max-w-sm leading-relaxed mb-3"></p>
+        <span class="px-3 py-1 rounded-lg bg-surface border border-white/[0.08] text-[10.5px] font-bold text-platinum-400">
+          يُفتح الحجز تلقائياً فور فتح الصالون من الإدارة
+        </span>
+      </div>
+
+      <!-- ================= STEP 1: CHOOSE BARBER (LIVE QUEUE) ================= -->
+      <section id="wizard-step-1" class="fade-slide space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white">1. اختر حلاقك المفضل</h2>
+            <p class="text-[10.5px] text-platinum-400">اضغط على الحلاق لعرض الطابور والانتقال للخدمة</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-lg bg-sapphire/15 text-sapphire-light text-[10px] font-extrabold">7 حلاقين</span>
+        </div>
+
+        <!-- Compact 2-col Mobile / 4-col Desktop Barbers Grid -->
+        <div id="wizard-barbers-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
+      </section>
+
+      <!-- ================= STEP 2: CHOOSE SERVICE & OPTIONAL STYLE ================= -->
+      <section id="wizard-step-2" class="hidden fade-slide space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.07]">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white">2. اختر الخدمة</h2>
+            <p id="step2-barber-hint" class="text-[10.5px] text-sapphire-light font-bold mt-0.5"></p>
+          </div>
+          <button type="button" onclick="goToStep(1)" class="h-8 px-2.5 rounded-xl bg-obsidian border border-white/[0.08] text-[10.5px] font-bold text-platinum-300 hover:text-white flex items-center gap-1">
+            <i class="fa-solid fa-arrow-right text-[9.5px]"></i>
+            <span>تغيير الحلاق</span>
+          </button>
+        </div>
+
+        <!-- Services Grid (Compact & Crisp) -->
+        <div id="wizard-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+
+        <!-- Optional Compact Styles Strip (No separate bulky section!) -->
+        <div class="pt-3 border-t border-white/[0.07] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-platinum-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-sapphire-light"></i>
+              <span>اختر ستايل جاهز للحلاق <span class="text-platinum-400 font-normal">(اختياري)</span></span>
+            </span>
+            <span id="selected-style-pill" class="text-[10px] font-bold text-emerald-400"></span>
+          </div>
+          <div id="mini-gallery-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Next Step Action -->
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="goToStep(3)" class="flex-1 h-11 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-black text-xs sm:text-sm shadow-lg shadow-sapphire/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <span>التالي: إدخال بياناتك وتأكيد الدور</span>
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: DETAILS, OPTIONAL PAYMENT & CONFIRM ================= -->
+      <section id="wizard-step-3" class="hidden fade-slide">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/[0.07]">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white">3. تأكيد حجز الدور</h2>
+            <p class="text-[10.5px] text-platinum-400">أدخل اسمك ورقم الجوال لإصدار التذكرة فوراً</p>
+          </div>
+          <button type="button" onclick="goToStep(2)" class="h-8 px-2.5 rounded-xl bg-obsidian border border-white/[0.08] text-[10.5px] font-bold text-platinum-300 hover:text-white flex items-center gap-1">
+            <i class="fa-solid fa-arrow-right text-[9.5px]"></i>
+            <span>رجوع</span>
+          </button>
+        </div>
+
+        <form id="booking-form" onsubmit="handleQueueBookingSubmit(event)" class="space-y-3">
+          <!-- Selected Summary Chip -->
+          <div class="p-3 rounded-xl bg-sapphire/10 border border-sapphire/30 flex items-center justify-between gap-2">
+            <div class="space-y-0.5 min-w-0">
+              <div id="live-queue-summary-main" class="text-xs font-black text-white leading-snug"></div>
+              <div id="live-queue-summary-sub" class="text-[10.5px] text-platinum-300"></div>
+            </div>
+            <div id="live-queue-summary-price" class="px-2.5 py-1 rounded-lg bg-sapphire text-white text-xs font-black shrink-0"></div>
+          </div>
+
+          <!-- Name & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="booking-name" class="block text-[11px] font-bold text-platinum-300 mb-1">الاسم الكامل *</label>
+              <input type="text" id="booking-name" required placeholder="مثال: محمود أبو يوسف" class="w-full h-10 px-3.5 rounded-xl bg-obsidian border border-white/[0.1] text-white placeholder-platinum-600 focus:outline-none focus:border-sapphire text-xs font-bold" />
+            </div>
+            <div>
+              <label for="booking-phone" class="block text-[11px] font-bold text-platinum-300 mb-1">رقم الجوال (للاتصال أو الواتساب) *</label>
+              <input type="tel" id="booking-phone" required placeholder="0599123456 أو 056..." dir="ltr" class="w-full h-10 px-3.5 text-right rounded-xl bg-obsidian border border-white/[0.1] text-white placeholder-platinum-600 focus:outline-none focus:border-sapphire text-xs font-bold" />
+            </div>
+          </div>
+
+          <!-- Optional Style / Note -->
+          <div>
+            <label for="booking-style" class="block text-[11px] font-bold text-platinum-300 mb-1">
+              ملاحظة أو ستايل معين للحلاق <span class="text-platinum-400 font-normal">(اختياري)</span>
+            </label>
+            <input type="text" id="booking-style" placeholder="مثال: Skin Fade ناعم..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian border border-white/[0.1] text-white placeholder-platinum-600 focus:outline-none focus:border-sapphire text-xs" />
+          </div>
+
+          <!-- Reminder Preference -->
+          <div class="p-2.5 rounded-xl bg-obsidian border border-white/[0.07]">
+            <div class="text-[10.5px] font-bold text-platinum-300 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-bell text-sapphire-light"></i>
+              <span>تنبيه قبل دورك بـ:</span>
+            </div>
+            <div id="reminder-pills" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Collapsible Optional Payment / Transfer Proof -->
+          <div>
+            <button type="button" onclick="togglePaymentAccordion()" class="w-full h-10 px-3 rounded-xl bg-obsidian border border-white/[0.08] hover:border-sapphire/50 flex items-center justify-between text-right transition">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-sapphire-light text-xs"></i>
+                <span id="payment-accordion-status" class="text-[11px] font-bold text-platinum-200">طريقة الدفع: نقداً بالمحل (أو إرفاق تحويل PalPay)</span>
+              </div>
+              <i id="payment-accordion-chevron" class="fa-solid fa-chevron-down text-platinum-400 text-[10px] transition-transform duration-200"></i>
+            </button>
+
+            <div id="payment-accordion-body" class="hidden mt-2 rounded-xl bg-obsidian border border-white/[0.08] p-2.5 space-y-2.5">
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" id="pay-btn-cash" onclick="setPaymentMethod('cash')" class="h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-sapphire/20 border-sapphire text-white">
+                  <i class="fa-solid fa-money-bill-wave text-sapphire-light"></i><span>نقداً بالمحل</span>
+                </button>
+                <button type="button" id="pay-btn-transfer" onclick="setPaymentMethod('transfer')" class="h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-surface border-white/[0.08] text-platinum-400">
+                  <i class="fa-solid fa-qrcode"></i><span>تحويل PalPay</span>
+                </button>
+              </div>
+
+              <div id="transfer-proof-box" class="hidden grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+                <div class="flex items-center gap-2.5 bg-surface p-2 rounded-xl border border-white/[0.07]">
+                  <div id="mock-qr-slot" class="p-1 rounded bg-white shrink-0"></div>
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    <div class="text-[9.5px] font-bold text-sapphire-light">محفظة PalPay</div>
+                    <div dir="ltr" class="font-mono text-xs font-black text-white">059-900-4412</div>
+                    <button type="button" onclick="copyTransferNumber()" class="h-6 px-2 rounded bg-sapphire text-white text-[10px] font-bold inline-flex items-center gap-1">
+                      <i class="fa-regular fa-copy"></i><span>نسخ</span>
+                    </button>
+                  </div>
+                </div>
+
+                <label for="receipt-file-input" class="cursor-pointer block rounded-xl border border-dashed border-white/20 hover:border-sapphire bg-surface p-2.5 text-center transition">
+                  <input type="file" id="receipt-file-input" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden" />
+                  <div id="receipt-upload-placeholder" class="space-y-0.5">
+                    <i class="fa-solid fa-cloud-arrow-up text-sm text-sapphire-light"></i>
+                    <div class="text-[10.5px] font-bold text-white">إرفاق صورة إشعار التحويل</div>
+                  </div>
+                  <div id="receipt-preview-wrap" class="hidden flex items-center justify-between gap-2 text-right">
+                    <div class="flex items-center gap-2">
+                      <img id="receipt-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="الإشعار" class="w-9 h-9 rounded-lg object-cover border border-sapphire" />
+                      <span class="text-[10.5px] font-bold text-emerald-400">✓ تم الإرفاق</span>
+                    </div>
+                    <button type="button" onclick="clearReceiptUpload(event)" class="px-2 py-0.5 rounded bg-red-500/15 text-red-400 text-[10px] font-bold">إزالة</button>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Submit Button -->
+          <button type="submit" id="submit-queue-btn" class="w-full h-11 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-black text-xs sm:text-sm shadow-lg shadow-sapphire/30 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <i class="fa-solid fa-ticket"></i>
+            <span>تأكيد الحجز وإصدار التذكرة الرقمية</span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="relative z-10 border-t border-white/[0.06] py-4 px-3">
+    <div class="ak-container max-w-4xl mx-auto flex items-center justify-between text-[10px] text-platinum-400">
+      <div class="flex items-center gap-2">
+        <div id="footer-logo-slot" class="w-9 h-6 flex items-center justify-center"></div>
+        <span>AK BARBER &bull; النصيرات، غزة</span>
+      </div>
+      <span>&copy; 2026 جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <!-- =======================================================
+       COMPACT MOBILE BOTTOM NAVIGATION BAR (3 ULTRA-CLEAN TABS)
+       ======================================================= -->
+  <nav class="laptop-hide-mobile md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-2xl border-t border-white/[0.08] px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
+    <div class="grid grid-cols-3 items-center text-center">
+      <button type="button" onclick="goToStep(1)" class="flex flex-col items-center justify-center py-0.5 text-sapphire-light">
+        <i class="fa-solid fa-scissors text-sm mb-0.5"></i>
+        <span class="text-[9.5px] font-extrabold">احجز دورك</span>
+      </button>
+      <button type="button" onclick="goToStep(2)" class="flex flex-col items-center justify-center py-0.5 text-platinum-400 hover:text-white">
+        <i class="fa-solid fa-wand-magic-sparkles text-sm mb-0.5"></i>
+        <span class="text-[9.5px] font-bold">الخدمات</span>
+      </button>
+      <button type="button" onclick="openMyBookings()" class="flex flex-col items-center justify-center py-0.5 text-platinum-400 hover:text-white">
+        <i class="fa-solid fa-ticket text-sm mb-0.5"></i>
+        <span class="text-[9.5px] font-bold">حجوزاتي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =======================================================
+       MODAL 1A: SIMPLE PHONE LOOKUP FOR MY BOOKINGS (NO LOGIN HASSLE)
+       ======================================================= -->
+  <div id="phone-lookup-modal" onclick="closeModal('phone-lookup-modal')" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card w-full max-w-sm rounded-2xl p-4 sm:p-5 relative">
+        <button type="button" onclick="closeModal('phone-lookup-modal')" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/5 text-platinum-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-center mb-3.5">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-sapphire/15 border border-sapphire/30 text-sapphire-light flex items-center justify-center text-lg mb-2">
+            <i class="fa-solid fa-ticket"></i>
+          </div>
+          <h3 class="text-base font-black text-white">متابعة حجوزاتي</h3>
+          <p class="text-[11px] text-platinum-400 mt-0.5">أدخل رقم جوالك لعرض دورك وتذكرتك الحالية</p>
+        </div>
+
+        <form onsubmit="handlePhoneLookup(event)" class="space-y-2.5">
+          <input type="tel" id="lookup-phone-input" required placeholder="رقم الجوال (059 / 056...)" dir="ltr" class="w-full h-10 px-3.5 text-center font-bold rounded-xl bg-obsidian border border-white/[0.1] text-white focus:outline-none focus:border-sapphire" />
+          <button type="submit" class="w-full h-10 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-extrabold text-xs">
+            عرض حجوزاتي
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 1B: HIDDEN SHA-256 ADMIN LOGIN (5 LOGO TAPS OR #admin)
+       ======================================================= -->
+  <div id="admin-login-modal" onclick="closeModal('admin-login-modal')" class="fixed inset-0 z-[92] hidden bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card w-full max-w-sm rounded-2xl p-4 sm:p-5 relative">
+        <button type="button" onclick="closeModal('admin-login-modal')" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/5 text-platinum-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-center mb-3.5">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-sapphire/15 border border-sapphire/30 text-sapphire-light flex items-center justify-center text-lg mb-2">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-base font-black text-white">دخول إدارة AK BARBER</h3>
+          <p class="text-[11px] text-platinum-400 mt-0.5">محمي بتشفير <strong dir="ltr" class="text-sapphire-light">SHA-256</strong></p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-2.5">
+          <input type="password" id="admin-login-passcode" required autocomplete="current-password" placeholder="أدخل كلمة سر الإدارة" dir="ltr" class="w-full h-10 px-3.5 text-center font-bold rounded-xl bg-obsidian border border-white/[0.1] text-white focus:outline-none focus:border-sapphire" />
+          <button type="submit" class="w-full h-10 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-sapphire/25">
+            <i class="fa-solid fa-lock-open"></i>
+            <span>تحقق ودخول لوحة الإدارة</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 2: DIGITAL QUEUE TICKET (تذكرة الدور الرقمية)
+       ======================================================= -->
+  <div id="ticket-modal" onclick="closeTicketModal()" class="fixed inset-0 z-[90] hidden bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card w-full max-w-md rounded-2xl p-4 sm:p-5 border border-sapphire/40 relative">
+        <button type="button" onclick="closeTicketModal()" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/5 text-platinum-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-center mb-3">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10.5px] font-bold text-emerald-400 mb-1">
+            <i class="fa-solid fa-circle-check"></i> تم حجز دورك بنجاح
+          </span>
+          <h3 class="text-lg font-black text-silver-luxury">تذكرة الدور الرقمية</h3>
+        </div>
+
+        <div class="rounded-xl bg-obsidian border border-white/[0.08] p-3 text-center mb-3">
+          <div class="flex items-center justify-center gap-4 mb-2.5">
+            <div class="px-3.5 py-1.5 rounded-xl bg-sapphire/15 border border-sapphire/35">
+              <div class="text-[9.5px] text-platinum-400 font-bold">رقم دورك</div>
+              <div id="ticket-queue-num" dir="ltr" class="font-brand text-xl font-black text-sapphire-light">#0</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[9.5px] text-platinum-400 font-bold">الوقت التقديري المتبقي</div>
+              <div id="ticket-countdown" dir="ltr" class="font-mono text-xl sm:text-2xl font-black text-white tracking-wider">00:00:00</div>
+            </div>
+          </div>
+
+          <div id="ticket-barber-time-note" class="hidden mb-2 p-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-300"></div>
+
+          <div class="flex items-center justify-center gap-1.5 text-[10.5px] font-bold flex-wrap">
+            <span id="ticket-ahead-pill" class="px-2 py-0.5 rounded-lg bg-surface text-platinum-200 border border-white/[0.07]"></span>
+            <span id="ticket-duration-pill" class="px-2 py-0.5 rounded-lg bg-surface text-platinum-300 border border-white/[0.07]"></span>
+          </div>
+        </div>
+
+        <div class="relative border-t border-dashed border-white/15 my-3">
+          <span class="ticket-notch-l"></span>
+          <span class="ticket-notch-r"></span>
+        </div>
+
+        <div id="ticket-details-body" class="space-y-1.5 text-[11.5px] mb-3 px-1"></div>
+        <div id="ticket-reminder-pill" class="p-2 rounded-xl bg-sapphire/10 border border-sapphire/25 text-[11px] font-bold text-sapphire-light text-center mb-3"></div>
+
+        <div class="p-2.5 rounded-xl bg-obsidian border border-white/[0.08] mb-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <i class="fa-solid fa-bell text-sapphire-light"></i>
+            <span class="font-bold text-platinum-200">إشعارات الجوال:</span>
+            <span id="notif-status-badge" class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-amber-500/15 text-amber-400">غير مفعّلة</span>
+          </div>
+          <button type="button" id="enable-notif-btn" onclick="requestBrowserNotifications()" class="h-7 px-2.5 rounded-lg bg-sapphire/20 hover:bg-sapphire border border-sapphire/40 text-sapphire-light hover:text-white text-[10px] font-extrabold transition">
+            تفعيل 🔔
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="triggerTestNotification()" class="h-10 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-extrabold text-xs">
+            تجربة الإشعار 🔔
+          </button>
+          <button type="button" onclick="closeTicketModal()" class="h-10 rounded-xl bg-obsidian border border-white/[0.08] text-platinum-300 font-bold text-xs">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 3: MY BOOKINGS (حجوزاتي)
+       ======================================================= -->
+  <div id="my-bookings-modal" onclick="closeModal('my-bookings-modal')" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card w-full max-w-lg max-h-[85vh] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/[0.07] bg-obsidian/70 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-black text-silver-luxury">حجوزاتي</h3>
+            <p id="my-bookings-subtitle" class="text-[10.5px] text-platinum-400"></p>
+          </div>
+          <button type="button" onclick="closeModal('my-bookings-modal')" class="w-8 h-8 rounded-full bg-white/5 text-platinum-400 hover:text-white flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="my-bookings-list" class="p-3.5 overflow-y-auto space-y-2.5 flex-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 4: FULL-SCREEN CLOUD ADMIN DASHBOARD
+       ======================================================= -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-[95] hidden bg-[#07090E] overflow-y-auto">
+    <div class="ak-container max-w-6xl mx-auto px-3 sm:px-6 py-4 pb-20">
+
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sapphire/20 border border-sapphire/40 flex items-center justify-center text-sapphire-light text-base">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-xl font-black text-silver-luxury">لوحة إدارة AK BARBER</h2>
+            <p class="text-[11px] text-platinum-400">إدارة الطابور الحي، حالة الصالون، والحلاقين</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="admin-cloud-badge" class="h-9 px-3 rounded-xl text-[11px] font-extrabold border flex items-center gap-1.5 bg-amber-500/15 border-amber-500/35 text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>وضع محلي</span>
+          </span>
+          <button type="button" onclick="openWalkInModal()" class="h-9 px-3 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>زبون حضوري</span>
+          </button>
+          <button type="button" onclick="closeAdminDashboard()" class="h-9 px-3 rounded-xl bg-surface border border-white/[0.1] text-xs font-bold text-platinum-200 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>الموقع</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shop Open / Closed + Passcode Card -->
+      <div class="luxury-card rounded-2xl p-3.5 sm:p-4 my-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div id="admin-shop-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"></div>
+            <div>
+              <div class="text-[10.5px] font-bold text-platinum-400">حالة الصالون للزبائن</div>
+              <div id="admin-shop-status-text" class="text-sm sm:text-base font-black"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 lg:max-w-xl">
+            <input type="text" id="admin-closed-note-input" placeholder="رسالة الإغلاق للزبائن..." class="flex-1 h-9 px-3 rounded-xl bg-obsidian border border-white/[0.09] text-white text-xs" />
+            <button type="button" onclick="saveClosedMessage()" class="h-9 px-3 rounded-xl bg-surfaceElev border border-white/[0.1] text-xs font-bold text-platinum-200 whitespace-nowrap">حفظ الرسالة</button>
+            <button type="button" id="admin-master-toggle-btn" onclick="toggleShopOpenStatus()" class="h-9 px-4 rounded-xl font-extrabold text-xs whitespace-nowrap flex items-center justify-center gap-1.5"></button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-[11px] font-bold text-platinum-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-key text-sapphire-light"></i>
+            <span>تغيير كلمة سر الإدارة (تُحفظ بتشفير <span dir="ltr">SHA-256</span>):</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="password" id="admin-new-passcode" placeholder="كلمة السر الجديدة (4 أحرف+)" dir="ltr" class="h-9 px-3 rounded-xl bg-obsidian border border-white/[0.09] text-white text-xs" />
+            <button type="button" onclick="updateAdminPasscode()" class="h-9 px-3 rounded-xl bg-sapphire/20 hover:bg-sapphire border border-sapphire/40 text-sapphire-light hover:text-white text-xs font-extrabold whitespace-nowrap">
+              تحديث
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+        <div class="luxury-card rounded-xl p-3">
+          <div class="text-[10.5px] font-bold text-platinum-400 flex justify-between"><span>الدور الحالي</span><i class="fa-solid fa-users text-sapphire-light"></i></div>
+          <div id="kpi-active-queue" class="text-xl font-black text-white mt-1">0</div>
+        </div>
+        <div class="luxury-card rounded-xl p-3">
+          <div class="text-[10.5px] font-bold text-platinum-400 flex justify-between"><span>المنجز اليوم</span><i class="fa-solid fa-check-double text-emerald-400"></i></div>
+          <div id="kpi-completed" class="text-xl font-black text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="luxury-card rounded-xl p-3">
+          <div class="text-[10.5px] font-bold text-platinum-400 flex justify-between"><span>الإيرادات</span><i class="fa-solid fa-coins text-silver-luxury"></i></div>
+          <div id="kpi-revenue" class="text-xl font-black text-silver-luxury mt-1">0 ₪</div>
+        </div>
+        <div class="luxury-card rounded-xl p-3">
+          <div class="text-[10.5px] font-bold text-platinum-400 flex justify-between"><span>إشعارات التحويل</span><i class="fa-solid fa-receipt text-amber-400"></i></div>
+          <div id="kpi-receipts" class="text-xl font-black text-amber-400 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Barber Filter & Availability -->
+      <div class="mb-4 space-y-2">
+        <div id="admin-barber-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="admin-selected-barber-toggle" class="hidden p-2.5 rounded-xl bg-surface border border-white/[0.08] items-center justify-between gap-2"></div>
+      </div>
+
+      <!-- Live Queue List -->
+      <div id="admin-queue-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 5: ADD WALK-IN CUSTOMER
+       ======================================================= -->
+  <div id="walkin-modal" onclick="closeModal('walkin-modal')" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card w-full max-w-md rounded-2xl p-4 sm:p-5 relative">
+        <button type="button" onclick="closeModal('walkin-modal')" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-white/5 text-platinum-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-base font-black text-white mb-0.5">إضافة زبون حضر للمحل</h3>
+        <p class="text-[11px] text-platinum-400 mb-3">يُضاف فوراً لطابور الحلاق ليظل وقت الانتظار دقيقاً.</p>
+        <form onsubmit="handleAddWalkIn(event)" class="space-y-2.5">
+          <div>
+            <label for="walkin-barber" class="block text-[11px] font-bold text-platinum-300 mb-1">الحلاق</label>
+            <select id="walkin-barber" class="w-full h-10 px-3 rounded-xl bg-obsidian border border-white/[0.09] text-white text-xs font-bold"></select>
+          </div>
+          <div>
+            <label for="walkin-service" class="block text-[11px] font-bold text-platinum-300 mb-1">الخدمة</label>
+            <select id="walkin-service" class="w-full h-10 px-3 rounded-xl bg-obsidian border border-white/[0.09] text-white text-xs font-bold"></select>
+          </div>
+          <div>
+            <label for="walkin-name" class="block text-[11px] font-bold text-platinum-300 mb-1">اسم الزبون (اختياري)</label>
+            <input type="text" id="walkin-name" placeholder="زبون حضوري" class="w-full h-10 px-3 rounded-xl bg-obsidian border border-white/[0.09] text-white text-xs" />
+          </div>
+          <button type="submit" class="w-full h-10 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-extrabold text-xs">
+            إضافة للطابور الآن
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 6: RECEIPT LIGHTBOX
+       ======================================================= -->
+  <div id="lightbox-modal" onclick="closeModal('lightbox-modal')" class="fixed inset-0 z-[105] hidden bg-black/92 backdrop-blur-lg overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-3">
+      <div onclick="event.stopPropagation()" class="fade-slide luxury-card max-w-md w-full rounded-2xl p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-sapphire-light"><i class="fa-solid fa-receipt ml-1.5"></i>إشعار التحويل</span>
+          <button type="button" onclick="closeModal('lightbox-modal')" class="w-7 h-7 rounded-full bg-white/10 text-white flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="إشعار التحويل" class="w-full max-h-[72vh] object-contain rounded-xl bg-obsidian border border-white/[0.08]" />
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       JAVASCRIPT ENGINE (FIREBASE FIRESTORE REAL-TIME + SHA-256)
+       ======================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -------------------------------------------------------
+       1. FIREBASE CONFIG (FOR CLOUDFLARE PAGES / NETLIFY)
+       الصق بيانات مشروعك المجاني من Firebase (Spark Plan) هنا
+       ليتزامن الطابور والحجوزات لحظياً مع جميع الزبائن.
+       ------------------------------------------------------- */
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ak-barber-gaza';
+    let db = null;
+    let auth = null;
+    let fbUser = null;
+    let isCloudConnected = false;
+    let remoteAdminHash = '';
+
+    const ADMIN_EMAIL = 'admin@akbarber.com';
+    const STORAGE_KEYS = {
+      SHOP: 'ak_barber_v7_shop',
+      BARBERS: 'ak_barber_v7_barbers',
+      BOOKINGS: 'ak_barber_v7_bookings',
+      USER: 'ak_barber_v7_user',
+      ADMIN_HASH: 'ak_barber_v7_admin_hash',
+      VIEW_MODE: 'ak_barber_v7_view_mode'
+    };
+
+    const SERVICES = [
+      { id: 'haircut', name: 'قص وتدريج', price: 25, duration: 25, icon: 'fa-scissors' },
+      { id: 'beard', name: 'تحديد لحية', price: 15, duration: 15, icon: 'fa-bolt' },
+      { id: 'royal', name: 'الباقة الملكية', price: 40, duration: 40, icon: 'fa-crown' },
+      { id: 'groom', name: 'تجهيز عرسان VIP', price: 120, duration: 90, icon: 'fa-gem' },
+      { id: 'facial', name: 'تنظيف بشرة', price: 30, duration: 25, icon: 'fa-spa' },
+      { id: 'protein', name: 'علاج بروتين', price: 60, duration: 45, icon: 'fa-wand-magic-sparkles' }
+    ];
+
+    const DEFAULT_BARBERS = [
+      { id: 'أبو كرم', title: 'تدريج ملكي & Master', rating: '5.0', available: true, styleType: 0 },
+      { id: 'كريم', title: 'Skin Fade & عصري', rating: '4.9', available: true, styleType: 1 },
+      { id: 'عمر', title: 'تحديد لحية هندسي', rating: '4.9', available: true, styleType: 2 },
+      { id: 'محمود', title: 'تجهيز عرسان VIP', rating: '4.8', available: true, styleType: 3 },
+      { id: 'يوسف', title: 'استشوار وتسريحات', rating: '4.8', available: true, styleType: 4 },
+      { id: 'خالد', title: 'تنظيف بشرة وبخار', rating: '4.9', available: true, styleType: 5 },
+      { id: 'طارق', title: 'كلاسيكي وأطفال', rating: '4.8', available: true, styleType: 6 }
+    ];
+
+    const REMINDER_OPTIONS = [
+      { value: 5, label: 'قبل 5 دقائق' },
+      { value: 10, label: 'قبل 10 دقائق' },
+      { value: 15, label: 'قبل 15 دقيقة' }
+    ];
+
+    const GALLERY_ITEMS = [
+      { id: 'fade', title: 'تدريج ملكي', styleText: 'تدريج ملكي بالمقص' },
+      { id: 'dryer', title: 'استشوار فاخر', styleText: 'استشوار وتصفيف فاخر' },
+      { id: 'beard', title: 'تحديد لحية', styleText: 'تحديد لحية هندسي دقيق' },
+      { id: 'crop', title: 'Textured Crop', styleText: 'قصة عصرية Textured Crop' },
+      { id: 'groom', title: 'باقة العريس', styleText: 'باقة العريس VIP' },
+      { id: 'steam', title: 'بخار وبشرة', styleText: 'جلسة بخار وتنظيف بشرة' }
+    ];
+
+    /* -------------------------------------------------------
+       2. APPLICATION STATE
+       ------------------------------------------------------- */
+    let shopState = { isOpen: true, closedMessage: 'مغلق اليوم - نراكم غداً 10 صباحاً' };
+    let barbers = [];
+    let bookings = [];
+    let currentUser = null;
+
+    let currentStep = 1;
+    let selectedBarberId = 'أبو كرم';
+    let selectedServiceId = 'haircut';
+    let selectedReminder = 10;
+    let paymentMethod = 'cash';
+    let uploadedReceiptDataURL = '';
+    let isPaymentOpen = false;
+    let adminFilterBarber = 'الكل';
+    let pendingDeleteId = null;
+
+    let activeTicketId = null;
+    let countdownInterval = null;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let lastNotifiedChairId = null;
+
+    /* -------------------------------------------------------
+       3. SHA-256 HASHING ENGINE (WEB CRYPTO + JS FALLBACK)
+       ------------------------------------------------------- */
+    function sha256Fallback(ascii) {
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = '', words = [], asciiBitLength = ascii.length * 8;
+      const hash = [], k = [], isComp = {};
+      let primeCounter = 0;
+      for (let cand = 2; primeCounter < 64; cand++) {
+        if (!isComp[cand]) {
+          for (let i = 0; i < 313; i += cand) isComp[i] = cand;
+          hash[primeCounter] = (mathPow(cand, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(cand, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << (((3 - i) % 4) * 8);
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16)), oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+          const t1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+            (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((t1 + t2) | 0);
+          hash[4] = (hash[4] + t1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSHA256(text) {
+      const normalized = String(text || '');
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return sha256Fallback(unescape(encodeURIComponent(normalized)));
+    }
+
+    async function getStoredAdminHash() {
+      if (remoteAdminHash) return remoteAdminHash;
+      let saved = localStorage.getItem(STORAGE_KEYS.ADMIN_HASH);
+      if (!saved) {
+        // Default passcode: ak2026 (computed without plaintext)
+        const seed = String.fromCharCode(97, 107, 50, 48, 50, 54);
+        saved = await computeSHA256(seed);
+        localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, saved);
+      }
+      return saved;
+    }
+
+    /* -------------------------------------------------------
+       4. FIREBASE FIRESTORE CLOUD SYNC ENGINE
+       ------------------------------------------------------- */
+    function updateCloudBadgeUI() {
+      const badge = document.getElementById('admin-cloud-badge');
+      const heroPill = document.getElementById('cloud-live-pill');
+
+      if (isCloudConnected) {
+        if (heroPill) { heroPill.classList.remove('hidden'); heroPill.classList.add('inline-flex'); }
+        if (badge) {
+          badge.className = 'h-9 px-3 rounded-xl text-[11px] font-extrabold border flex items-center gap-1.5 bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>متصل بالسحابة ☁️</span>`;
+        }
+      } else {
+        if (heroPill) { heroPill.classList.add('hidden'); heroPill.classList.remove('inline-flex'); }
+        if (badge) {
+          badge.className = 'h-9 px-3 rounded-xl text-[11px] font-extrabold border flex items-center gap-1.5 bg-amber-500/15 border-amber-500/35 text-amber-300';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>وضع محلي</span>`;
+        }
+      }
+    }
+
+    async function syncConfigToCloud() {
+      if (!isCloudConnected || !db || !fbUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'ak_config', 'main');
+        const hashToSave = remoteAdminHash || (await getStoredAdminHash());
+        await setDoc(ref, { shopState, barbers, adminHash: hashToSave }, { merge: true });
+      } catch (e) { console.error('Cloud config sync error:', e); }
+    }
+
+    async function syncBookingToCloud(bookingObj) {
+      if (!isCloudConnected || !db || !fbUser || !bookingObj?.id) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'ak_bookings', bookingObj.id);
+        await setDoc(ref, bookingObj, { merge: true });
+      } catch (e) { console.error('Cloud booking sync error:', e); }
+    }
+
+    async function deleteBookingFromCloud(bookingId) {
+      if (!isCloudConnected || !db || !fbUser || !bookingId) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'ak_bookings', bookingId);
+        await deleteDoc(ref);
+      } catch (e) { console.error('Cloud booking delete error:', e); }
+    }
+
+    async function initCloudSync() {
+      let fbConfig = null;
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try { fbConfig = JSON.parse(__firebase_config); } catch (e) {}
+      } else if (CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+        fbConfig = CUSTOM_FIREBASE_CONFIG;
+      }
+
+      if (!fbConfig) {
+        isCloudConnected = false;
+        updateCloudBadgeUI();
+        return;
+      }
+
+      try {
+        const app = initializeApp(fbConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) return;
+        isCloudConnected = true;
+        updateCloudBadgeUI();
+
+        const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'ak_config', 'main');
+        let seededConfig = false;
+        onSnapshot(configRef, async (snap) => {
+          if (!snap.exists()) {
+            if (!seededConfig) { seededConfig = true; await syncConfigToCloud(); }
+            return;
+          }
+          const data = snap.data();
+          if (data.shopState) shopState = data.shopState;
+          if (Array.isArray(data.barbers) && data.barbers.length) barbers = data.barbers;
+          if (data.adminHash) {
+            remoteAdminHash = data.adminHash;
+            localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, data.adminHash);
+          }
+          saveAll(false);
+          refreshAllViews();
+          if (!document.getElementById('admin-dashboard-modal').classList.contains('hidden')) renderAdminDashboard();
+        }, (err) => console.error('Config listener error:', err));
+
+        const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'ak_bookings');
+        let seededBookings = false;
+        onSnapshot(bookingsCol, async (snap) => {
+          if (snap.empty && !seededBookings) {
+            seededBookings = true;
+            for (const b of bookings) await syncBookingToCloud(b);
+            return;
+          }
+          const loaded = [];
+          snap.forEach((d) => loaded.push({ id: d.id, ...d.data() }));
+          bookings = loaded;
+          saveAll(false);
+          refreshAllViews();
+
+          // Auto-alert customer in real-time when barber calls their turn to the chair
+          const myActive = getMyActiveBooking();
+          if (myActive && myActive.status === 'قيد الحلاقة' && lastNotifiedChairId !== myActive.id) {
+            lastNotifiedChairId = myActive.id;
+            playLuxuryChime();
+            const msg = `دورك الآن يا ${myActive.customerName}! تفضل على كرسي الحلاق ${myActive.barberId} (دور #${myActive.queueNumber}) ✂️`;
+            document.getElementById('push-alert-text').textContent = msg;
+            document.getElementById('push-alert-banner').classList.remove('hidden');
+            clearTimeout(window._pushTimer);
+            window._pushTimer = setTimeout(hidePushBanner, 7000);
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try { new Notification('دورك الآن في AK BARBER ✂️', { body: msg, dir: 'rtl', lang: 'ar' }); } catch (e) {}
+            }
+          }
+
+          if (!document.getElementById('admin-dashboard-modal').classList.contains('hidden')) renderAdminDashboard();
+          if (activeTicketId && !document.getElementById('ticket-modal').classList.contains('hidden')) openDigitalTicket(activeTicketId);
+        }, (err) => console.error('Bookings listener error:', err));
+      } catch (e) {
+        console.error('Firebase init error:', e);
+        isCloudConnected = false;
+        updateCloudBadgeUI();
+      }
+    }
+
+    /* -------------------------------------------------------
+       5. VIEW MODE SWITCHER & APPROVED SVG ASSETS
+       ------------------------------------------------------- */
+    let currentViewMode = 'auto';
+
+    function applyViewMode(mode) {
+      currentViewMode = mode === 'laptop' ? 'laptop' : 'auto';
+      const root = document.documentElement;
+      const label = document.getElementById('view-mode-label');
+      const icon = document.getElementById('view-mode-icon');
+      const btn = document.getElementById('view-mode-btn');
+
+      if (currentViewMode === 'laptop') {
+        root.classList.add('laptop-mode');
+        if (label) label.textContent = 'عرض جوال';
+        if (icon) icon.className = 'fa-solid fa-mobile-screen-button text-emerald-400';
+        if (btn) btn.classList.add('border-sapphire', 'bg-sapphire/15', 'text-white');
+      } else {
+        root.classList.remove('laptop-mode');
+        if (label) label.textContent = 'عرض لابتوب';
+        if (icon) icon.className = 'fa-solid fa-laptop text-sapphire-light';
+        if (btn) btn.classList.remove('border-sapphire', 'bg-sapphire/15', 'text-white');
+      }
+    }
+
+    function toggleViewMode() {
+      const next = currentViewMode === 'laptop' ? 'auto' : 'laptop';
+      localStorage.setItem(STORAGE_KEYS.VIEW_MODE, next);
+      applyViewMode(next);
+      showToast(next === 'laptop' ? 'تم التبديل لعرض اللابتوب الواسع' : 'تم التبديل لعرض الجوال المدمج', 'info');
+    }
+
+    function getApprovedLogoSVG(uid, compact = false) {
+      const viewBox = compact ? '10 8 242 142' : '0 4 276 196';
+      return `
+        <svg viewBox="${viewBox}" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AK BARBER Logo">
+          <defs>
+            <linearGradient id="ak-silver-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="42%" stop-color="#E2E8F0"/>
+              <stop offset="78%" stop-color="#94A3B8"/>
+              <stop offset="100%" stop-color="#F1F5F9"/>
+            </linearGradient>
+            <linearGradient id="ak-blue-${uid}" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1D4ED8"/>
+              <stop offset="50%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#60A5FA"/>
+            </linearGradient>
+            <linearGradient id="ak-quiff-${uid}" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#94A3B8"/>
+              <stop offset="48%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#3B82F6"/>
+            </linearGradient>
+            <linearGradient id="ak-sheen-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="ak-clip-${uid}">
+              <path d="M52 142 L91 52 L109 52 L146 142 L127 142 L118 118 L79 118 L69 142 Z M100 71 L85 105 L113 105 Z"/>
+              <path d="M153 52 L171 52 L171 91 L211 52 L233 52 L190 94 L236 142 L213 142 L178 104 L171 111 L171 142 L153 142 Z"/>
+              <path d="M40 134 Q127 106 228 50 Q150 112 58 140 Z"/>
+            </clipPath>
+          </defs>
+          <g class="logo-dryer-float">
+            <path d="M16 32 C16 26, 22 23, 30 23 L52 24 C55 24, 57 26, 57 29 L57 38 C57 41, 55 43, 52 43 L30 44 C22 44, 16 41, 16 35 Z" fill="url(#ak-silver-${uid})" stroke="#07090E" stroke-width="0.8"/>
+            <path d="M57 26 L64 24 L64 43 L57 41 Z" fill="url(#ak-blue-${uid})"/>
+            <ellipse cx="20" cy="33.5" rx="2.4" ry="7" fill="#1E293B" stroke="#3B82F6" stroke-width="1"/>
+            <path d="M35 43 L44 43 L40 61 C39.4 63.5, 36.2 64.5, 34 63.5 C31.8 62.5, 31 60.5, 31.6 58 Z" fill="#1E293B" stroke="url(#ak-silver-${uid})" stroke-width="1.1"/>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M65 28 Q78 23 93 29" stroke="#60A5FA" stroke-width="1.6" class="logo-air-stream-1"/>
+            <path d="M67 34 Q82 32 97 36" stroke="#E2E8F0" stroke-width="1.35" class="logo-air-stream-2"/>
+            <path d="M66 40 Q80 41 94 43" stroke="#2563EB" stroke-width="1.5" class="logo-air-stream-3"/>
+          </g>
+          <g class="logo-quiff-sway">
+            <path d="M88 53 C87 40, 96 27, 114 23 C124 21, 134 25, 138 30 C130 29, 122 30, 116 35 C124 34, 131 37, 134 42 C124 41, 115 44, 108 53 Z" fill="url(#ak-quiff-${uid})"/>
+            <path d="M93 49 C96 38, 106 31, 121 28 C113 33, 106 40, 102 51 Z" fill="url(#ak-blue-${uid})" opacity="0.92"/>
+          </g>
+          <path d="M52 142 L91 52 L109 52 L146 142 L127 142 L118 118 L79 118 L69 142 Z M100 71 L85 105 L113 105 Z" fill="url(#ak-silver-${uid})"/>
+          <path d="M153 52 L171 52 L171 91 L211 52 L233 52 L190 94 L236 142 L213 142 L178 104 L171 111 L171 142 L153 142 Z" fill="url(#ak-silver-${uid})"/>
+          <path d="M36 135 Q125 106 232 48" fill="none" stroke="#07090E" stroke-width="11" stroke-linecap="round"/>
+          <path d="M40 134 Q127 106 228 50 Q150 112 58 140 Z" fill="url(#ak-blue-${uid})"/>
+          <path d="M46 133 Q129 105 224 52" fill="none" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" class="logo-slash-glint"/>
+          <g clip-path="url(#ak-clip-${uid})">
+            <rect x="75" y="34" width="46" height="128" fill="url(#ak-sheen-${uid})" class="logo-metallic-sweep"/>
+          </g>
+          ${compact ? '' : `<text x="142" y="182" text-anchor="middle" fill="url(#ak-silver-${uid})" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" letter-spacing="10">BARBER</text>`}
+        </svg>
+      `;
+    }
+
+    function getBarberPortraitSVG(idx) {
+      const palettes = [
+        { accent: '#2563EB', hair: '#0F172A', skin: '#E5BCA0', hairD: 'M32 48 C30 22, 56 14, 80 22 C92 26, 94 38, 90 50 L84 40 C70 30, 48 32, 36 46 Z', beard: 'M46 78 Q60 88 74 78 L72 84 Q60 92 48 84 Z', glasses: false },
+        { accent: '#3B82F6', hair: '#1E293B', skin: '#DFB292', hairD: 'M38 44 C38 22, 66 16, 86 24 C86 34, 82 40, 78 46 C66 34, 48 36, 38 44 Z', beard: '', glasses: false },
+        { accent: '#2563EB', hair: '#0B1120', skin: '#E8C2A6', hairD: 'M30 50 C28 24, 50 14, 68 16 C86 18, 94 32, 90 50 C82 40, 74 34, 64 34 C52 34, 42 40, 30 50 Z', beard: 'M52 82 Q60 88 68 82 L66 86 Q60 90 54 86 Z', glasses: true },
+        { accent: '#60A5FA', hair: '#182235', skin: '#DCAD8B', hairD: 'M34 46 C34 20, 58 14, 84 22 C90 28, 88 40, 86 48 C76 34, 52 32, 34 46 Z', beard: 'M44 76 Q60 86 76 76 L76 80 Q60 89 44 80 Z', glasses: false },
+        { accent: '#2563EB', hair: '#273449', skin: '#E9C4AA', hairD: 'M32 52 C32 22, 62 14, 88 24 C92 34, 90 46, 86 52 L76 38 L64 46 L52 38 L40 46 Z', beard: '', glasses: false },
+        { accent: '#3B82F6', hair: '#0F172A', skin: '#E4B898', hairD: 'M34 48 C34 24, 56 16, 80 22 C90 28, 90 42, 86 48 L76 36 L56 40 L42 36 Z', beard: '', glasses: true },
+        { accent: '#60A5FA', hair: '#111827', skin: '#DFB190', hairD: 'M34 44 L30 28 L44 32 L50 16 L64 26 L76 16 L80 30 L92 26 L86 46 C76 36, 48 36, 34 44 Z', beard: '', glasses: false }
+      ];
+      const p = palettes[idx % palettes.length];
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" rx="18" fill="#131926"/>
+          <circle cx="60" cy="48" r="34" fill="${p.accent}" opacity="0.12"/>
+          <path d="M18 120 C22 94, 40 88, 60 88 C80 88, 98 94, 102 120 Z" fill="#0B0F17"/>
+          <path d="M44 90 L60 112 L76 90" fill="none" stroke="${p.accent}" stroke-width="1.6"/>
+          <rect x="52" y="76" width="16" height="16" rx="6" fill="${p.skin}"/>
+          <path d="M36 46 C36 30, 84 30, 84 46 L82 68 C80 79, 68 85, 60 86 C52 85, 40 79, 38 68 Z" fill="${p.skin}"/>
+          <g>
+            <path d="M44 56 L54 55.5 L53 60 L45 60 Z" fill="#F8FAFC"/>
+            <circle cx="49.5" cy="57.8" r="2.2" fill="#07090E"/>
+            <path d="M43 52 Q49 50 55 52" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M66 55.5 L76 56 L75 60 L67 60 Z" fill="#F8FAFC"/>
+            <circle cx="70.5" cy="57.8" r="2.2" fill="#07090E"/>
+            <path d="M65 52 Q71 50 77 52" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          ${p.glasses ? `<g fill="none" stroke="#CBD5E1" stroke-width="1.3"><rect x="42" y="53" width="14" height="9" rx="2"/><rect x="64" y="53" width="14" height="9" rx="2"/><line x1="56" y1="57" x2="64" y2="57"/></g>` : ''}
+          <path d="M60 60 L58.5 67 L61.5 67.5" fill="none" stroke="#A8795B" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M53 74 Q60 77 67 74" fill="none" stroke="#7A4D38" stroke-width="1.6" stroke-linecap="round"/>
+          ${p.beard ? `<path d="${p.beard}" fill="#0F172A" opacity="0.88"/>` : ''}
+          <path d="${p.hairD}" fill="${p.hair}"/>
+        </svg>
+      `;
+    }
+
+    function getMiniStyleSVG(id) {
+      if (id === 'fade') return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><circle cx="62" cy="42" r="28" fill="#2563EB" opacity="0.12"/><g class="anim-blade-glint"><line x1="88" y1="22" x2="122" y2="56" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/><line x1="122" y1="22" x2="88" y2="56" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/><circle cx="105" cy="39" r="2.5" fill="#2563EB"/></g></svg>`;
+      if (id === 'dryer') return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><rect x="92" y="24" width="38" height="16" rx="7" fill="#161D2C" stroke="#CBD5E1" stroke-width="1.3"/><rect x="86" y="26" width="7" height="12" rx="1.5" fill="#2563EB"/><path d="M82 32 Q60 28 40 34 T18 32" fill="none" stroke="#3B82F6" stroke-width="1.8" class="anim-air-stream"/><path d="M82 40 Q60 44 40 38 T18 40" fill="none" stroke="#CBD5E1" stroke-width="1.4" class="anim-air-stream" style="animation-delay:0.4s"/></svg>`;
+      if (id === 'beard') return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><path d="M56 20 C56 10, 94 10, 94 20 L92 50 C90 66, 60 66, 58 50 Z" fill="#161D2C"/><path d="M58 42 C60 60, 90 60, 92 42 L92 52 C88 70, 62 70, 58 52 Z" fill="#07090E" stroke="#3B82F6" stroke-width="1.5"/></svg>`;
+      if (id === 'crop') return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><path d="M58 38 L64 20 L74 26 L82 16 L90 26 L98 20 L104 38 C92 32, 70 32, 58 38 Z" fill="#07090E" stroke="#3B82F6" stroke-width="1.6"/></svg>`;
+      if (id === 'groom') return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><path d="M56 42 L62 22 L74 32 L80 18 L86 32 L98 22 L104 42 Z" fill="none" stroke="#E2E8F0" stroke-width="2"/><circle cx="80" cy="58" r="4" fill="#2563EB"/></svg>`;
+      return `<svg viewBox="0 0 160 80" class="w-full h-full"><rect width="160" height="80" fill="#0B0E15"/><ellipse cx="80" cy="58" rx="26" ry="14" fill="#161D2C" stroke="#3B82F6" stroke-width="1.4"/><path d="M68 42 Q64 30 70 18" fill="none" stroke="#60A5FA" stroke-width="1.8" class="anim-steam-rise"/><path d="M84 40 Q88 28 82 16" fill="none" stroke="#CBD5E1" stroke-width="1.8" class="anim-steam-rise" style="animation-delay:0.5s"/></svg>`;
+    }
+
+    function getMockQRSVG() {
+      return `
+        <svg viewBox="0 0 110 110" class="w-14 h-14" xmlns="http://www.w3.org/2000/svg">
+          <rect width="110" height="110" fill="#FFFFFF"/>
+          <g fill="#07090E">
+            <path d="M8 8 h26 v26 h-26 z M13 13 v16 h16 v-16 z M17 17 h8 v8 h-8 z"/>
+            <path d="M76 8 h26 v26 h-26 z M81 13 v16 h16 v-16 z M85 17 h8 v8 h-8 z"/>
+            <path d="M8 76 h26 v26 h-26 z M13 81 v16 h16 v-16 z M17 85 h8 v8 h-8 z"/>
+            <rect x="42" y="42" width="26" height="26" rx="4" fill="#2563EB"/>
+            <text x="55" y="59" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat,sans-serif" font-weight="800" font-size="11">AK</text>
+            <rect x="42" y="12" width="10" height="8"/><rect x="76" y="44" width="12" height="8"/><rect x="76" y="76" width="16" height="14"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* -------------------------------------------------------
+       6. LOCAL STATE & LIVE QUEUE ENGINE
+       ------------------------------------------------------- */
+    function loadState() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEYS.SHOP);
+        if (s) shopState = JSON.parse(s);
+        const br = localStorage.getItem(STORAGE_KEYS.BARBERS);
+        barbers = br ? JSON.parse(br) : JSON.parse(JSON.stringify(DEFAULT_BARBERS));
+        const u = localStorage.getItem(STORAGE_KEYS.USER);
+        currentUser = u ? JSON.parse(u) : null;
+        const b = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+        if (b) {
+          bookings = JSON.parse(b);
+        } else {
+          bookings = [
+            { id: 'Q-101', queueNumber: 1, customerName: 'سعيد أبو عيطة', customerEmail: 'client@gmail.com', phone: '0599112233', barberId: 'أبو كرم', serviceId: 'royal', serviceName: 'الباقة الملكية', price: 40, duration: 40, styleNote: 'تدريج ملكي + لحية', reminderMins: 10, paymentMethod: 'cash', receiptImg: '', status: 'قيد الحلاقة', customTimeNote: '', delayMins: 0, isWalkIn: false },
+            { id: 'Q-102', queueNumber: 2, customerName: 'أحمد مطر', customerEmail: 'whatsapp-user', phone: '0598332211', barberId: 'أبو كرم', serviceId: 'haircut', serviceName: 'قص وتدريج', price: 25, duration: 25, styleNote: 'Skin Fade ناعم', reminderMins: 10, paymentMethod: 'cash', receiptImg: '', status: 'بالانتظار', customTimeNote: '', delayMins: 0, isWalkIn: false },
+            { id: 'Q-103', queueNumber: 1, customerName: 'محمد النجار', customerEmail: 'whatsapp-user', phone: '0598445566', barberId: 'كريم', serviceId: 'haircut', serviceName: 'قص وتدريج', price: 25, duration: 25, styleNote: 'Textured Crop', reminderMins: 10, paymentMethod: 'cash', receiptImg: '', status: 'قيد الحلاقة', customTimeNote: '', delayMins: 0, isWalkIn: true }
+          ];
+          saveAll(false);
+        }
+      } catch (e) {
+        barbers = JSON.parse(JSON.stringify(DEFAULT_BARBERS));
+        bookings = [];
+      }
+    }
+
+    /* -------------------------------------------------------
+       9. HIDDEN ADMIN ACCESS (5 LOGO TAPS / #admin) & MY BOOKINGS
+       ------------------------------------------------------- */
+    function handleLogoSecretTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminLoginModal();
+      } else {
+        goToStep(1);
+      }
+    }
+
+    function openAdminLoginModal() {
+      if (isAdmin()) {
+        openAdminDashboard();
+        return;
+      }
+      const inp = document.getElementById('admin-login-passcode');
+      if (inp) inp.value = '';
+      openModal('admin-login-modal');
+      setTimeout(() => inp?.focus(), 100);
+    }
+
+    function handlePhoneLookup(e) {
+      e.preventDefault();
+      const phone = document.getElementById('lookup-phone-input').value.trim();
+      if (!phone) return;
+      const digits = phone.replace(/\D/g, '');
+      const matched = bookings.find(b => String(b.phone || '').replace(/\D/g, '').endsWith(digits.slice(-7)));
+      currentUser = {
+        name: matched ? matched.customerName : 'زبون AK',
+        phone,
+        email: 'client-phone',
+        role: 'client'
+      };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      if (currentUser.phone) document.getElementById('booking-phone').value = currentUser.phone;
+      closeModal('phone-lookup-modal');
+      renderAuthUI();
+      renderShopStatusUI();
+      openMyBookings();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const passcode = document.getElementById('admin-login-passcode').value;
+      const enteredHash = await computeSHA256(passcode);
+      const validHash = await getStoredAdminHash();
+      if (enteredHash !== validHash) {
+        showToast('كلمة سر الإدارة غير صحيحة!', 'error');
+        document.getElementById('admin-login-passcode').value = '';
+        return;
+      }
+      document.getElementById('admin-login-passcode').value = '';
+      currentUser = { name: 'إدارة AK BARBER', email: ADMIN_EMAIL, phone: '0599004412', role: 'admin' };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      closeModal('admin-login-modal');
+      renderAuthUI();
+      renderShopStatusUI();
+      openAdminDashboard();
+      showToast('أهلاً بك في لوحة إدارة AK BARBER ✓', 'success');
+    }
+
+    function handleSignOut() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      closeAdminDashboard();
+      closeModal('my-bookings-modal');
+      renderAuthUI();
+      renderShopStatusUI();
+      showToast('تم تسجيل الخروج.', 'info');
+    }
+
+    function renderAuthUI() {
+      const area = document.getElementById('header-auth-area');
+      if (isAdmin()) {
+        area.innerHTML = `
+          <button type="button" onclick="openAdminDashboard()" class="h-8 px-2.5 rounded-xl bg-sapphire hover:bg-sapphire-hover text-white font-extrabold text-[10.5px] flex items-center gap-1 shadow-md shadow-sapphire/30">
+            <i class="fa-solid fa-sliders"></i><span>الإدارة</span>
+          </button>
+          <button type="button" onclick="handleSignOut()" title="خروج الإدارة" class="w-8 h-8 rounded-xl bg-surface border border-white/[0.08] text-platinum-400 hover:text-red-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        `;
+        return;
+      }
+
+      area.innerHTML = `
+        <button type="button" onclick="openMyBookings()" class="h-8 px-2.5 rounded-xl bg-surface border border-white/[0.09] hover:border-sapphire/50 text-[10.5px] font-bold text-platinum-200 flex items-center gap-1 active:scale-95 transition">
+          <i class="fa-solid fa-ticket text-sapphire-light"></i><span>حجوزاتي</span>
+        </button>
+      `;
+    }
+
+    function openMyBookings() {
+      if (!currentUser || !currentUser.phone) {
+        const inp = document.getElementById('lookup-phone-input');
+        if (inp) inp.value = '';
+        openModal('phone-lookup-modal');
+        return;
+      }
+      const list = document.getElementById('my-bookings-list');
+      document.getElementById('my-bookings-subtitle').textContent = `رقم الجوال: ${currentUser.phone}`;
+      const myDigits = String(currentUser.phone || '').replace(/\D/g, '').slice(-7);
+      const mine = bookings.filter(b => {
+        const bDigits = String(b.phone || '').replace(/\D/g, '');
+        return (myDigits && bDigits.endsWith(myDigits)) || (currentUser.name && b.customerName === currentUser.name);
+      }).slice().reverse();
+
+      if (mine.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 space-y-2.5">
+            <div class="text-xs text-platinum-400 font-bold">لا توجد حجوزات مسجلة لهذا الرقم حالياً.</div>
+            <button type="button" onclick="closeModal('my-bookings-modal'); openModal('phone-lookup-modal')" class="h-8 px-3 rounded-lg bg-surface border border-white/10 text-[11px] font-bold text-sapphire-light">بحث برقم آخر</button>
+          </div>
+        `;
+      } else {
+        list.innerHTML = mine.map(b => {
+          const pos = getBookingLivePosition(b);
+          return `
+            <div class="p-3 rounded-xl bg-obsidian border border-white/[0.08] space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="flex items-center gap-1.5"><span dir="ltr" class="font-brand text-[11px] font-extrabold text-sapphire-light">دور #${b.queueNumber}</span>${getStatusBadge(b.status)}</div>
+                  <div class="font-extrabold text-xs text-white">${b.serviceName} (${b.price} ₪)</div>
+                  <div class="text-[10.5px] text-platinum-400">الحلاق: <strong class="text-platinum-200">${b.barberId}</strong> ${b.status === 'بالانتظار' ? `• متبقي ~${pos.estWaitMins} د` : ''}</div>
+                </div>
+                ${b.receiptImg ? `<button type="button" onclick="openReceiptLightbox('${b.id}')" class="w-10 h-10 rounded-lg overflow-hidden border border-sapphire/50 shrink-0"><img src="${b.receiptImg}" class="w-full h-full object-cover" alt="إشعار"/></button>` : ''}
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="closeModal('my-bookings-modal'); openDigitalTicket('${b.id}')" class="flex-1 h-8 rounded-lg bg-sapphire/15 border border-sapphire/35 text-sapphire-light text-[11px] font-bold">عرض التذكرة</button>
+                ${(b.status === 'بالانتظار' || b.status === 'قيد الحلاقة') ? `<button type="button" onclick="clientCancelBooking('${b.id}')" class="h-8 px-3 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 text-[11px] font-bold">إلغاء</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      openModal('my-bookings-modal');
+    }
+
+    async function clientCancelBooking(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      b.status = 'ملغي';
+      saveAll(false);
+      await syncBookingToCloud(b);
+      refreshAllViews();
+      openMyBookings();
+      showToast('تم إلغاء دورك من الطابور.', 'info');
+    }
+
+    /* -------------------------------------------------------
+       10. ADMIN DASHBOARD ACTIONS
+       ------------------------------------------------------- */
+    function openAdminDashboard() {
+      if (!isAdmin()) { openAdminLoginModal(); return; }
+      const panel = document.getElementById('admin-dashboard-modal');
+      panel.classList.remove('hidden');
+      panel.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      renderAdminDashboard();
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('admin-dashboard-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function saveAll(pushConfig = true) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SHOP, JSON.stringify(shopState));
+        localStorage.setItem(STORAGE_KEYS.BARBERS, JSON.stringify(barbers));
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+      } catch (e) {}
+      if (pushConfig && isCloudConnected) syncConfigToCloud();
+    }
+
+    function isAdmin() {
+      return Boolean(currentUser && (currentUser.role === 'admin' || (currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL)));
+    }
+
+    function getBarberQueueStats(barberId) {
+      const active = bookings
+        .filter(b => b.barberId === barberId && (b.status === 'قيد الحلاقة' || b.status === 'بالانتظار'))
+        .sort((a, b) => a.queueNumber - b.queueNumber);
+      const maxNum = bookings.filter(b => b.barberId === barberId).reduce((m, b) => Math.max(m, b.queueNumber || 0), 0);
+      const inChair = active.find(b => b.status === 'قيد الحلاقة');
+      const currentTurn = inChair ? inChair.queueNumber : (active[0] ? active[0].queueNumber : maxNum);
+      let waitMins = 0;
+      active.forEach(item => {
+        const base = item.status === 'قيد الحلاقة' ? Math.ceil((item.duration || 25) * 0.55) : (item.duration || 25);
+        waitMins += Math.max(0, base + (item.delayMins || 0));
+      });
+      return { activeList: active, inChairName: inChair ? inChair.customerName : null, waitingCount: active.length, currentTurn, nextQueueNumber: maxNum + 1, estimatedWaitMins: waitMins };
+    }
+
+    function getBookingLivePosition(booking) {
+      if (booking.status === 'مكتمل' || booking.status === 'ملغي' || booking.status === 'قيد الحلاقة') return { aheadCount: 0, estWaitMins: 0 };
+      const ahead = bookings.filter(b => b.barberId === booking.barberId && (b.status === 'قيد الحلاقة' || b.status === 'بالانتظار') && b.queueNumber < booking.queueNumber);
+      let mins = booking.delayMins || 0;
+      ahead.forEach(item => {
+        const base = item.status === 'قيد الحلاقة' ? Math.ceil((item.duration || 25) * 0.55) : (item.duration || 25);
+        mins += Math.max(0, base + (item.delayMins || 0));
+      });
+      return { aheadCount: ahead.length, estWaitMins: Math.max(0, mins) };
+    }
+
+    /* -------------------------------------------------------
+       7. GUIDED 3-STEP WIZARD CONTROLLER
+       ------------------------------------------------------- */
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`wizard-step-${n}`).classList.toggle('hidden', n !== stepNum);
+        const pill = document.getElementById(`step-pill-${n}`);
+        const badge = pill.querySelector('span');
+        if (n === stepNum) {
+          pill.className = 'h-9 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 transition bg-sapphire text-white shadow-md shadow-sapphire/25';
+          badge.className = 'w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center bg-white text-sapphire';
+        } else if (n < stepNum) {
+          pill.className = 'h-9 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition bg-emerald-500/15 text-emerald-400 border border-emerald-500/25';
+          badge.className = 'w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center bg-emerald-500 text-obsidian';
+        } else {
+          pill.className = 'h-9 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition text-platinum-400';
+          badge.className = 'w-4 h-4 rounded-full text-[9.5px] font-black flex items-center justify-center bg-white/10 text-platinum-300';
+        }
+      });
+
+      if (stepNum === 2) {
+        const st = getBarberQueueStats(selectedBarberId);
+        document.getElementById('step2-barber-hint').textContent = `الحلاق المختار: ${selectedBarberId} (${st.estimatedWaitMins === 0 ? 'متاح فوراً' : `الانتظار ~${st.estimatedWaitMins} دقيقة`})`;
+      }
+      if (stepNum === 3) {
+        updateLiveQueueSummary();
+      }
+    }
+
+    function renderShopStatusUI() {
+      const headerStatus = document.getElementById('header-shop-status');
+      const heroPill = document.getElementById('hero-status-pill');
+      const closedStrip = document.getElementById('shop-closed-strip');
+      const bookingOverlay = document.getElementById('booking-closed-overlay');
+
+      if (shopState.isOpen) {
+        headerStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="text-emerald-400">مفتوح الآن</span>`;
+        heroPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span><span class="text-emerald-400">مفتوح الآن</span>`;
+        closedStrip.classList.add('hidden');
+        bookingOverlay.classList.add('hidden');
+        bookingOverlay.classList.remove('flex');
+      } else {
+        headerStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span><span class="text-red-400">مغلق اليوم</span>`;
+        heroPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span><span class="text-red-400">مغلق حالياً</span>`;
+        closedStrip.classList.remove('hidden');
+        document.getElementById('shop-closed-strip-msg').textContent = shopState.closedMessage || 'الصالون مغلق اليوم';
+        bookingOverlay.classList.remove('hidden');
+        bookingOverlay.classList.add('flex');
+        document.getElementById('booking-closed-msg').textContent = shopState.closedMessage || 'الصالون مغلق اليوم — نراكم قريباً.';
+      }
+
+      const availBarbers = barbers.filter(b => b.available);
+      const totalWaiting = bookings.filter(b => b.status === 'قيد الحلاقة' || b.status === 'بالانتظار').length;
+      let minWait = Infinity;
+      availBarbers.forEach(b => {
+        const st = getBarberQueueStats(b.id);
+        if (st.estimatedWaitMins < minWait) minWait = st.estimatedWaitMins;
+      });
+
+      document.getElementById('hero-avail-barbers').textContent = shopState.isOpen ? availBarbers.length : 0;
+      document.getElementById('hero-total-waiting').textContent = totalWaiting;
+      document.getElementById('hero-avg-wait').textContent = (!shopState.isOpen || minWait === Infinity) ? '—' : (minWait === 0 ? 'فوري' : `~${minWait} د`);
+
+      // Check if current user has an active booking to show resume banner
+      const banner = document.getElementById('active-ticket-banner');
+      const myActive = getMyActiveBooking();
+      if (myActive) {
+        const pos = getBookingLivePosition(myActive);
+        document.getElementById('active-ticket-banner-title').textContent = `دورك النشط #${myActive.queueNumber} عند ${myActive.barberId}`;
+        document.getElementById('active-ticket-banner-sub').textContent = myActive.status === 'قيد الحلاقة' ? 'دورك الآن على الكرسي!' : `الانتظار المتبقي: ~${pos.estWaitMins} دقيقة`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function getMyActiveBooking() {
+      if (!currentUser) return null;
+      return bookings
+        .filter(b => (b.status === 'قيد الحلاقة' || b.status === 'بالانتظار') && (
+          (currentUser.phone && b.phone === currentUser.phone) ||
+          (currentUser.name && b.customerName === currentUser.name)
+        ))
+        .slice(-1)[0] || null;
+    }
+
+    function openMyActiveTicket() {
+      const b = getMyActiveBooking();
+      if (b) openDigitalTicket(b.id);
+    }
+
+    function renderWizardBarbers() {
+      const selObj = barbers.find(b => b.id === selectedBarberId);
+      if (!selObj || !selObj.available) {
+        const firstAvail = barbers.find(b => b.available);
+        if (firstAvail) selectedBarberId = firstAvail.id;
+      }
+
+      const grid = document.getElementById('wizard-barbers-grid');
+      grid.innerHTML = barbers.map(b => {
+        const st = getBarberQueueStats(b.id);
+        const isSelected = selectedBarberId === b.id;
+        const badge = !b.available
+          ? `<span class="px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 text-[9px] font-bold">إجازة</span>`
+          : (st.waitingCount === 0
+              ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-bold">متاح فوراً</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[9px] font-bold">انتظار ${st.waitingCount}</span>`);
+
+        return `
+          <button type="button" ${!b.available ? 'disabled' : ''} onclick="chooseBarberAndNext('${b.id}')" class="text-right rounded-2xl p-2.5 border transition flex flex-col justify-between gap-2 active:scale-[0.98] ${
+            !b.available
+              ? 'bg-obsidian/40 border-white/[0.04] opacity-45 cursor-not-allowed'
+              : isSelected
+                ? 'bg-sapphire/15 border-sapphire shadow-md shadow-sapphire/15'
+                : 'bg-obsidian/80 border-white/[0.07] hover:border-white/20'
+          }">
+            <div class="w-full flex items-center justify-between gap-1">
+              ${badge}
+              <span class="text-[9.5px] font-bold text-platinum-300"><i class="fa-solid fa-star text-amber-400 text-[8.5px] ml-0.5"></i>${b.rating}</span>
+            </div>
+
+            <div class="w-full flex items-center gap-2">
+              <div class="w-11 h-11 rounded-xl overflow-hidden border border-white/10 shrink-0">${getBarberPortraitSVG(b.styleType)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-black text-white truncate">${b.id}</div>
+                <div class="text-[9.5px] text-platinum-400 truncate">${b.title}</div>
+                <div class="text-[9.5px] font-bold mt-0.5 ${st.estimatedWaitMins === 0 ? 'text-emerald-400' : 'text-sapphire-light'}">
+                  ${!b.available ? 'غير متاح' : (st.estimatedWaitMins === 0 ? 'الكرسي فارغ الآن' : `الانتظار ~${st.estimatedWaitMins} د`)}
+                </div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function chooseBarberAndNext(barberId) {
+      selectedBarberId = barberId;
+      renderWizardBarbers();
+      goToStep(2);
+    }
+
+    function renderWizardServices() {
+      const grid = document.getElementById('wizard-services-grid');
+      grid.innerHTML = SERVICES.map(s => {
+        const active = selectedServiceId === s.id;
+        return `
+          <button type="button" onclick="selectService('${s.id}')" class="p-2.5 rounded-xl border text-right transition flex items-center justify-between gap-2 active:scale-[0.98] ${
+            active ? 'bg-sapphire/15 border-sapphire text-white' : 'bg-obsidian/80 border-white/[0.07] text-platinum-300 hover:border-white/20'
+          }">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${active ? 'bg-sapphire text-white' : 'bg-surface text-sapphire-light'}">
+                <i class="fa-solid ${s.icon}"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black">${s.name}</div>
+                <div class="text-[10px] text-platinum-400">${s.duration} دقيقة</div>
+              </div>
+            </div>
+            <div class="text-sm font-black text-silver-luxury whitespace-nowrap">${s.price} ₪</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMiniGalleryStrip() {
+      const strip = document.getElementById('mini-gallery-strip');
+      strip.innerHTML = GALLERY_ITEMS.map(item => `
+        <button type="button" onclick="pickMiniStyle('${item.styleText}')" class="shrink-0 w-28 rounded-xl overflow-hidden bg-obsidian border border-white/[0.08] hover:border-sapphire text-right transition active:scale-95">
+          <div class="h-14 w-full">${getMiniStyleSVG(item.id)}</div>
+          <div class="p-1.5 text-[10px] font-extrabold text-platinum-200 truncate text-center">${item.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function pickMiniStyle(styleText) {
+      document.getElementById('booking-style').value = styleText;
+      document.getElementById('selected-style-pill').textContent = `✓ ${styleText}`;
+      showToast(`تم اختيار الستايل: ${styleText}`, 'success');
+    }
+
+    function selectService(serviceId) {
+      selectedServiceId = serviceId;
+      renderWizardServices();
+      updateLiveQueueSummary();
+    }
+
+    function renderReminderPills() {
+      document.getElementById('reminder-pills').innerHTML = REMINDER_OPTIONS.map(opt => `
+        <button type="button" onclick="selectReminder(${opt.value})" class="h-8 rounded-lg border text-[10.5px] font-bold transition ${
+          selectedReminder === opt.value ? 'bg-sapphire border-sapphire text-white' : 'bg-surface border-white/[0.07] text-platinum-300'
+        }">${opt.label}</button>
+      `).join('');
+    }
+
+    function selectReminder(mins) {
+      selectedReminder = mins;
+      renderReminderPills();
+      updateLiveQueueSummary();
+    }
+
+    function updateLiveQueueSummary() {
+      const barberObj = barbers.find(b => b.id === selectedBarberId);
+      const svc = SERVICES.find(s => s.id === selectedServiceId) || SERVICES[0];
+      if (!barberObj) return;
+      const st = getBarberQueueStats(barberObj.id);
+      const waitTxt = st.estimatedWaitMins === 0 ? 'فوري الآن' : `~${st.estimatedWaitMins} دقيقة`;
+      document.getElementById('live-queue-summary-main').textContent = `دور #${st.nextQueueNumber} عند ${barberObj.id} • الانتظار: ${waitTxt}`;
+      document.getElementById('live-queue-summary-sub').textContent = `${svc.name} (${svc.duration} د) | تنبيه قبل ${selectedReminder} د`;
+      document.getElementById('live-queue-summary-price').textContent = `${svc.price} ₪`;
+    }
+
+    /* -------------------------------------------------------
+       8. PAYMENT, BOOKING SUBMIT & DIGITAL TICKET
+       ------------------------------------------------------- */
+    function togglePaymentAccordion() {
+      isPaymentOpen = !isPaymentOpen;
+      document.getElementById('payment-accordion-body').classList.toggle('hidden', !isPaymentOpen);
+      document.getElementById('payment-accordion-chevron').style.transform = isPaymentOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      const cBtn = document.getElementById('pay-btn-cash');
+      const tBtn = document.getElementById('pay-btn-transfer');
+      const box = document.getElementById('transfer-proof-box');
+      if (method === 'transfer') {
+        tBtn.className = 'h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-sapphire/20 border-sapphire text-white';
+        cBtn.className = 'h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-surface border-white/[0.08] text-platinum-400';
+        box.classList.remove('hidden'); box.classList.add('grid');
+      } else {
+        cBtn.className = 'h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-sapphire/20 border-sapphire text-white';
+        tBtn.className = 'h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1.5 bg-surface border-white/[0.08] text-platinum-400';
+        box.classList.add('hidden'); box.classList.remove('grid');
+      }
+    }
+
+    function copyTransferNumber() {
+      const temp = document.createElement('textarea');
+      temp.value = '059-900-4412';
+      temp.style.position = 'fixed'; temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); showToast('تم نسخ رقم PalPay (059-900-4412)', 'success'); }
+      catch (e) { showToast('رقم PalPay: 059-900-4412', 'info'); }
+      document.body.removeChild(temp);
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 500;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          uploadedReceiptDataURL = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('receipt-preview-img').src = uploadedReceiptDataURL;
+          document.getElementById('receipt-upload-placeholder').classList.add('hidden');
+          document.getElementById('receipt-preview-wrap').classList.remove('hidden');
+          document.getElementById('payment-accordion-status').textContent = '✓ تم إرفاق صورة إشعار التحويل';
+          showToast('تم إرفاق الإشعار بنجاح ✓', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearReceiptUpload(e) {
+      e.preventDefault(); e.stopPropagation();
+      uploadedReceiptDataURL = '';
+      document.getElementById('receipt-file-input').value = '';
+      document.getElementById('receipt-upload-placeholder').classList.remove('hidden');
+      document.getElementById('receipt-preview-wrap').classList.add('hidden');
+      document.getElementById('payment-accordion-status').textContent = 'طريقة الدفع: نقداً بالمحل (أو إرفاق تحويل PalPay)';
+    }
+
+    async function handleQueueBookingSubmit(e) {
+      e.preventDefault();
+      if (!shopState.isOpen) { showToast('الصالون مغلق حالياً.', 'error'); return; }
+
+      const barberObj = barbers.find(b => b.id === selectedBarberId);
+      if (!barberObj || !barberObj.available) { showToast('هذا الحلاق غير متاح حالياً.', 'error'); goToStep(1); return; }
+
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const styleNote = document.getElementById('booking-style').value.trim();
+      const svc = SERVICES.find(s => s.id === selectedServiceId) || SERVICES[0];
+
+      if (!currentUser) {
+        currentUser = { name, phone, email: 'whatsapp-user', role: 'client' };
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+        renderAuthUI();
+      }
+
+      const stats = getBarberQueueStats(barberObj.id);
+      const newBooking = {
+        id: 'Q-' + Date.now().toString().slice(-6),
+        queueNumber: stats.nextQueueNumber,
+        customerName: name,
+        customerEmail: currentUser.email || 'whatsapp-user',
+        phone,
+        barberId: barberObj.id,
+        serviceId: svc.id,
+        serviceName: svc.name,
+        price: svc.price,
+        duration: svc.duration,
+        styleNote: styleNote || 'حسب اختيار الحلاق',
+        reminderMins: selectedReminder,
+        paymentMethod,
+        receiptImg: paymentMethod === 'transfer' ? uploadedReceiptDataURL : '',
+        status: stats.waitingCount === 0 ? 'قيد الحلاقة' : 'بالانتظار',
+        customTimeNote: '',
+        delayMins: 0,
+        isWalkIn: false
+      };
+
+      bookings.push(newBooking);
+      saveAll(false);
+      await syncBookingToCloud(newBooking);
+
+      uploadedReceiptDataURL = '';
+      document.getElementById('receipt-file-input').value = '';
+      document.getElementById('receipt-upload-placeholder').classList.remove('hidden');
+      document.getElementById('receipt-preview-wrap').classList.add('hidden');
+
+      refreshAllViews();
+      goToStep(1);
+      openDigitalTicket(newBooking.id);
+      playLuxuryChime();
+    }
+
+    function openDigitalTicket(bookingId) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      activeTicketId = b.id;
+
+      const pos = getBookingLivePosition(b);
+      document.getElementById('ticket-queue-num').textContent = `#${b.queueNumber}`;
+      document.getElementById('ticket-ahead-pill').textContent = b.status === 'قيد الحلاقة' ? 'دورك الآن على الكرسي!' : (pos.aheadCount === 0 ? 'أنت التالي مباشرة' : `أمامك: ${pos.aheadCount}`);
+      document.getElementById('ticket-duration-pill').textContent = `المدة: ${b.duration} دقيقة`;
+
+      const noteEl = document.getElementById('ticket-barber-time-note');
+      if (b.customTimeNote) {
+        noteEl.innerHTML = `<i class="fa-solid fa-clock ml-1"></i> موعد الحلاق: ${escapeHTML(b.customTimeNote)}`;
+        noteEl.classList.remove('hidden');
+      } else if (b.delayMins) {
+        noteEl.innerHTML = `<i class="fa-solid fa-clock ml-1"></i> تعديل الوقت: ${b.delayMins > 0 ? `+${b.delayMins}` : b.delayMins} دقيقة`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      document.getElementById('ticket-details-body').innerHTML = `
+        <div class="flex justify-between"><span class="text-platinum-400">الزبون:</span><span class="font-bold text-white">${escapeHTML(b.customerName)}</span></div>
+        <div class="flex justify-between"><span class="text-platinum-400">الحلاق:</span><span class="font-extrabold text-sapphire-light">${b.barberId}</span></div>
+        <div class="flex justify-between"><span class="text-platinum-400">الخدمة:</span><span class="font-bold text-white">${b.serviceName} (${b.price} ₪)</span></div>
+        <div class="flex justify-between"><span class="text-platinum-400">الحالة:</span>${getStatusBadge(b.status)}</div>
+        <div class="flex justify-between"><span class="text-platinum-400">الستايل:</span><span class="text-platinum-200">${escapeHTML(b.styleNote)}</span></div>
+      `;
+      document.getElementById('ticket-reminder-pill').innerHTML = `<i class="fa-solid fa-bell ml-1"></i> تنبيه تلقائي قبل دورك بـ <strong>${b.reminderMins} دقيقة</strong>`;
+
+      clearInterval(countdownInterval);
+      let secs = pos.estWaitMins * 60;
+      const tick = () => {
+        if (secs <= 0) { document.getElementById('ticket-countdown').textContent = '00:00:00'; return; }
+        const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        document.getElementById('ticket-countdown').textContent = `${h}:${m}:${s}`;
+        secs--;
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+      updateNotificationStatusUI();
+      openModal('ticket-modal');
+    }
+
+    function closeTicketModal() {
+      clearInterval(countdownInterval);
+      closeModal('ticket-modal');
+    }
+
+    function toggleShopOpenStatus() {
+      shopState.isOpen = !shopState.isOpen;
+      const note = document.getElementById('admin-closed-note-input').value.trim();
+      if (note) shopState.closedMessage = note;
+      saveAll(true);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(shopState.isOpen ? 'تم فتح الصالون للزبائن ✓' : 'تم إغلاق الصالون مؤقتاً', 'info');
+    }
+
+    function saveClosedMessage() {
+      shopState.closedMessage = document.getElementById('admin-closed-note-input').value.trim() || 'مغلق اليوم - نراكم غداً 10 صباحاً';
+      saveAll(true);
+      renderShopStatusUI();
+      showToast('تم حفظ رسالة الإغلاق ✓', 'success');
+    }
+
+    async function updateAdminPasscode() {
+      if (!isAdmin()) return;
+      const inp = document.getElementById('admin-new-passcode');
+      const nextPass = inp.value.trim();
+      if (nextPass.length < 4) { showToast('كلمة السر يجب أن تكون 4 أحرف على الأقل.', 'error'); return; }
+      const nextHash = await computeSHA256(nextPass);
+      remoteAdminHash = nextHash;
+      localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, nextHash);
+      await syncConfigToCloud();
+      inp.value = '';
+      showToast('تم تحديث كلمة سر الإدارة سحابياً (SHA-256) ✓', 'success');
+    }
+
+    function setAdminBarberFilter(barberId) { adminFilterBarber = barberId; renderAdminDashboard(); }
+
+    function toggleBarberAvailability(barberId) {
+      const b = barbers.find(x => x.id === barberId);
+      if (!b) return;
+      b.available = !b.available;
+      saveAll(true);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`حالة ${b.id}: ${b.available ? 'متاح للعمل' : 'في إجازة'}`, 'info');
+    }
+
+    async function adminAdvanceTurn(bookingId) {
+      const target = bookings.find(b => b.id === bookingId);
+      if (!target) return;
+      target.status = 'مكتمل';
+      const nextInLine = bookings.filter(b => b.barberId === target.barberId && b.status === 'بالانتظار').sort((a, b) => a.queueNumber - b.queueNumber)[0];
+      if (nextInLine) nextInLine.status = 'قيد الحلاقة';
+      saveAll(false);
+      await syncBookingToCloud(target);
+      if (nextInLine) await syncBookingToCloud(nextInLine);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(nextInLine ? `انتقل الدور الآن لـ ${nextInLine.customerName} (#${nextInLine.queueNumber})` : `تم إنهاء دور #${target.queueNumber} ✓`, 'success');
+    }
+
+    async function adminAddDelay(bookingId, mins) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      b.delayMins = (b.delayMins || 0) + mins;
+      saveAll(false);
+      await syncBookingToCloud(b);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`تم تعديل الوقت (${mins > 0 ? `+${mins}` : mins} د)`, 'info');
+    }
+
+    async function adminSaveCustomTime(bookingId) {
+      const b = bookings.find(x => x.id === bookingId);
+      const inp = document.getElementById(`time-input-${bookingId}`);
+      if (!b || !inp) return;
+      b.customTimeNote = inp.value.trim();
+      saveAll(false);
+      await syncBookingToCloud(b);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast('تم حفظ الموعد للزبون ✓', 'success');
+    }
+
+    function sendWhatsAppAlert(bookingId) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      const raw = String(b.phone || '').trim();
+      let digits = raw.replace(/\D/g, '');
+      if (digits.length < 7) { showToast('لا يوجد رقم جوال لهذا الزبون.', 'error'); return; }
+      // Smart prefix normalization: 00... -> ..., 059/056... -> 97059/97056...
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      else if (digits.startsWith('05')) digits = '970' + digits.slice(1);
+      const pos = getBookingLivePosition(b);
+      const text = `مرحباً ${b.customerName}، دورك في صالون AK BARBER قرب (باقي حوالي ${Math.max(5, pos.estWaitMins || 10)} دقيقة)، تفضل ع الصالون! ✂️`;
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function askDeleteBooking(id) { pendingDeleteId = id; renderAdminDashboard(); }
+    function cancelDeleteBooking() { pendingDeleteId = null; renderAdminDashboard(); }
+    async function confirmDeleteBooking(id) {
+      pendingDeleteId = null;
+      bookings = bookings.filter(b => b.id !== id);
+      saveAll(false);
+      await deleteBookingFromCloud(id);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast('تم حذف الحجز من الطابور.', 'info');
+    }
+
+    function openWalkInModal() {
+      document.getElementById('walkin-barber').innerHTML = barbers.filter(b => b.available).map(b => `<option value="${b.id}" ${b.id === adminFilterBarber ? 'selected' : ''}>${b.id}</option>`).join('');
+      document.getElementById('walkin-service').innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.name} (${s.price} ₪)</option>`).join('');
+      document.getElementById('walkin-name').value = '';
+      openModal('walkin-modal');
+    }
+
+    async function handleAddWalkIn(e) {
+      e.preventDefault();
+      const barberId = document.getElementById('walkin-barber').value;
+      const serviceId = document.getElementById('walkin-service').value;
+      const name = document.getElementById('walkin-name').value.trim() || 'زبون حضوري';
+      const svc = SERVICES.find(s => s.id === serviceId) || SERVICES[0];
+      const stats = getBarberQueueStats(barberId);
+
+      const walkIn = {
+        id: 'W-' + Date.now().toString().slice(-6),
+        queueNumber: stats.nextQueueNumber,
+        customerName: name,
+        customerEmail: 'walkin',
+        phone: 'حضوري بالمحل',
+        barberId,
+        serviceId: svc.id,
+        serviceName: svc.name,
+        price: svc.price,
+        duration: svc.duration,
+        styleNote: 'زبون حضوري',
+        reminderMins: 10,
+        paymentMethod: 'cash',
+        receiptImg: '',
+        status: stats.waitingCount === 0 ? 'قيد الحلاقة' : 'بالانتظار',
+        customTimeNote: '',
+        delayMins: 0,
+        isWalkIn: true
+      };
+      bookings.push(walkIn);
+      saveAll(false);
+      await syncBookingToCloud(walkIn);
+      closeModal('walkin-modal');
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`تمت إضافة "${name}" لطابور ${barberId} (#${stats.nextQueueNumber})`, 'success');
+    }
+
+    function renderAdminDashboard() {
+      if (!isAdmin()) return;
+      updateCloudBadgeUI();
+      document.getElementById('admin-closed-note-input').value = shopState.closedMessage || '';
+
+      const iconBox = document.getElementById('admin-shop-icon');
+      const statusTxt = document.getElementById('admin-shop-status-text');
+      const toggleBtn = document.getElementById('admin-master-toggle-btn');
+
+      if (shopState.isOpen) {
+        iconBox.className = 'w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-store"></i>';
+        statusTxt.className = 'text-sm sm:text-base font-black text-emerald-400';
+        statusTxt.textContent = 'مفتوح الآن — يستقبل الحجوزات';
+        toggleBtn.className = 'h-9 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs whitespace-nowrap flex items-center justify-center gap-1.5';
+        toggleBtn.innerHTML = '<i class="fa-solid fa-power-off"></i><span>إغلاق الصالون</span>';
+      } else {
+        iconBox.className = 'w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-lg shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-store-slash"></i>';
+        statusTxt.className = 'text-sm sm:text-base font-black text-red-400';
+        statusTxt.textContent = 'مغلق اليوم — الحجز متوقف';
+        toggleBtn.className = 'h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs whitespace-nowrap flex items-center justify-center gap-1.5';
+        toggleBtn.innerHTML = '<i class="fa-solid fa-door-open"></i><span>فتح الصالون</span>';
+      }
+
+      const activeQ = bookings.filter(b => b.status === 'قيد الحلاقة' || b.status === 'بالانتظار').length;
+      const completed = bookings.filter(b => b.status === 'مكتمل').length;
+      const revenue = bookings.filter(b => b.status !== 'ملغي').reduce((s, b) => s + Number(b.price || 0), 0);
+      const receipts = bookings.filter(b => Boolean(b.receiptImg)).length;
+
+      document.getElementById('kpi-active-queue').textContent = activeQ;
+      document.getElementById('kpi-completed').textContent = completed;
+      document.getElementById('kpi-revenue').textContent = `${revenue} ₪`;
+      document.getElementById('kpi-receipts').textContent = receipts;
+
+      document.getElementById('admin-barber-tabs').innerHTML = `
+        <button type="button" onclick="setAdminBarberFilter('الكل')" class="shrink-0 h-8 px-3 rounded-lg text-[11px] font-bold border ${adminFilterBarber === 'الكل' ? 'bg-sapphire border-sapphire text-white' : 'bg-surface border-white/[0.08] text-platinum-300'}">الكل (${activeQ})</button>
+        ${barbers.map(b => {
+          const cnt = getBarberQueueStats(b.id).waitingCount;
+          return `<button type="button" onclick="setAdminBarberFilter('${b.id}')" class="shrink-0 h-8 px-3 rounded-lg text-[11px] font-bold border flex items-center gap-1.5 ${adminFilterBarber === b.id ? 'bg-sapphire border-sapphire text-white' : 'bg-surface border-white/[0.08] text-platinum-300'}"><span class="w-1.5 h-1.5 rounded-full ${b.available ? 'bg-emerald-400' : 'bg-red-500'}"></span><span>${b.id} (${cnt})</span></button>`;
+        }).join('')}
+      `;
+
+      const singleBox = document.getElementById('admin-selected-barber-toggle');
+      if (adminFilterBarber !== 'الكل') {
+        const bObj = barbers.find(x => x.id === adminFilterBarber);
+        if (bObj) {
+          singleBox.classList.remove('hidden'); singleBox.classList.add('flex');
+          singleBox.innerHTML = `<div class="text-xs font-bold text-white">حالة <span class="text-sapphire-light">${bObj.id}</span>: <span class="${bObj.available ? 'text-emerald-400' : 'text-red-400'}">${bObj.available ? 'متاح' : 'إجازة'}</span></div><button type="button" onclick="toggleBarberAvailability('${bObj.id}')" class="h-8 px-3 rounded-lg text-[11px] font-bold border ${bObj.available ? 'bg-red-500/15 border-red-500/35 text-red-400' : 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400'}">${bObj.available ? 'تحويل لإجازة' : 'تفعيل للعمل'}</button>`;
+        }
+      } else {
+        singleBox.classList.add('hidden'); singleBox.classList.remove('flex');
+      }
+
+      const rank = { 'قيد الحلاقة': 0, 'بالانتظار': 1, 'مكتمل': 2, 'ملغي': 3 };
+      const filtered = bookings.filter(b => adminFilterBarber === 'الكل' || b.barberId === adminFilterBarber).slice().sort((a, b) => (rank[a.status] - rank[b.status]) || (a.queueNumber - b.queueNumber));
+      const listEl = document.getElementById('admin-queue-list');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="luxury-card rounded-2xl p-6 text-center text-xs text-platinum-400 font-bold col-span-full">لا توجد حجوزات حالياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(b => {
+        const isActive = b.status === 'قيد الحلاقة' || b.status === 'بالانتظار';
+        const callDigits = String(b.phone || '').replace(/[^\d+]/g, '');
+        const hasPhone = callDigits.replace(/\D/g, '').length >= 7;
+        return `
+          <div class="luxury-card rounded-2xl p-3.5 space-y-2.5 ${!isActive ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span dir="ltr" class="font-brand text-xs font-black text-sapphire-light">#${b.queueNumber}</span>
+                  ${getStatusBadge(b.status)}
+                  ${b.isWalkIn ? '<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9.5px] text-platinum-300">حضوري</span>' : ''}
+                </div>
+                <div class="text-sm font-black text-white mt-0.5">${escapeHTML(b.customerName)}</div>
+                <div class="text-[11px] text-platinum-400">${b.barberId} &bull; ${b.serviceName} (${b.price} ₪)</div>
+                ${hasPhone ? `<div dir="ltr" class="text-[10.5px] text-sapphire-light font-mono mt-0.5 text-right">${escapeHTML(b.phone)}</div>` : ''}
+              </div>
+              ${b.receiptImg ? `<button type="button" onclick="openReceiptLightbox('${b.id}')" class="w-10 h-10 rounded-lg overflow-hidden border border-sapphire/50 shrink-0"><img src="${b.receiptImg}" class="w-full h-full object-cover" alt="إشعار"/></button>` : ''}
+            </div>
+
+            ${isActive ? `
+              <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/[0.06]">
+                <input id="time-input-${b.id}" type="text" value="${escapeHTML(b.customTimeNote || '')}" placeholder="تحديد وقت (4:30)" class="flex-1 min-w-[110px] h-7 px-2 rounded-lg bg-obsidian border border-white/[0.1] text-white text-[10.5px]" />
+                <button type="button" onclick="adminSaveCustomTime('${b.id}')" class="h-7 px-2 rounded-lg bg-surfaceElev border border-white/[0.1] text-[10.5px] font-bold">حفظ</button>
+                <button type="button" onclick="adminAddDelay('${b.id}', -5)" class="h-7 px-2 rounded-lg bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">-5د</button>
+                <button type="button" onclick="adminAddDelay('${b.id}', 5)" class="h-7 px-2 rounded-lg bg-amber-500/15 text-amber-300 text-[10px] font-bold">+5د</button>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.06]">
+              ${isActive ? `
+                ${hasPhone ? `
+                  <a href="tel:${callDigits}" class="h-8 px-2.5 rounded-lg bg-sapphire/20 hover:bg-sapphire border border-sapphire/40 text-sapphire-light hover:text-white text-[11px] font-extrabold flex items-center gap-1 transition"><i class="fa-solid fa-phone text-[10px]"></i><span>اتصال</span></a>
+                  <button type="button" onclick="sendWhatsAppAlert('${b.id}')" class="h-8 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white text-[11px] font-extrabold flex items-center gap-1 transition"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></button>
+                ` : ''}
+                <button type="button" onclick="adminAdvanceTurn('${b.id}')" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1"><i class="fa-solid fa-forward-step"></i><span>التالي / انتهى</span></button>
+              ` : ''}
+
+              ${pendingDeleteId === b.id ? `
+                <button type="button" onclick="confirmDeleteBooking('${b.id}')" class="h-8 px-2.5 rounded-lg bg-red-600 text-white text-[10.5px] font-black mr-auto">تأكيد الحذف؟</button>
+                <button type="button" onclick="cancelDeleteBooking()" class="h-8 px-2 rounded-lg bg-white/10 text-[10.5px] font-bold">إلغاء</button>
+              ` : `
+                <button type="button" onclick="askDeleteBooking('${b.id}')" class="h-8 px-2.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 text-[11px] font-bold mr-auto"><i class="fa-solid fa-trash-can"></i></button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------
+       11. NOTIFICATIONS, SOUND & HELPERS
+       ------------------------------------------------------- */
+    function updateNotificationStatusUI() {
+      const badge = document.getElementById('notif-status-badge');
+      const btn = document.getElementById('enable-notif-btn');
+      if (!badge || !btn) return;
+      if (!('Notification' in window)) { badge.textContent = 'غير مدعومة'; btn.classList.add('hidden'); return; }
+      if (Notification.permission === 'granted') {
+        badge.className = 'px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-emerald-500/15 text-emerald-400';
+        badge.textContent = 'مفعّلة ✓'; btn.textContent = 'مفعّلة'; btn.disabled = true;
+      } else {
+        badge.textContent = 'غير مفعّلة'; btn.textContent = 'تفعيل 🔔'; btn.disabled = false;
+      }
+    }
+
+    function requestBrowserNotifications() {
+      if (!('Notification' in window)) { showToast('المتصفح لا يدعم الإشعارات.', 'info'); return; }
+      Notification.requestPermission().then(p => {
+        updateNotificationStatusUI();
+        if (p === 'granted') { showToast('تم تفعيل إشعارات الجوال ✓', 'success'); playLuxuryChime(); }
+      }).catch(() => {});
+    }
+
+    function triggerTestNotification() {
+      playLuxuryChime();
+      const b = bookings.find(x => x.id === activeTicketId);
+      const msg = b ? `تجهّز يا ${b.customerName}! دورك #${b.queueNumber} عند ${b.barberId} اقترب.` : 'تجهّز! اقترب دورك في AK BARBER.';
+      document.getElementById('push-alert-text').textContent = msg;
+      document.getElementById('push-alert-banner').classList.remove('hidden');
+      clearTimeout(window._pushTimer);
+      window._pushTimer = setTimeout(hidePushBanner, 5000);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification('تنبيه AK BARBER ✂️', { body: msg, dir: 'rtl', lang: 'ar' }); } catch (e) {}
+      }
+    }
+
+    function hidePushBanner() { document.getElementById('push-alert-banner').classList.add('hidden'); }
+
+    function playLuxuryChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx(), now = ctx.currentTime;
+        [784, 1046.5].forEach((f, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-400/40',
+        error: 'bg-red-600 text-white border-red-400/40',
+        info: 'bg-surfaceElev text-white border-sapphire/40'
+      };
+      el.className = `pointer-events-auto fade-slide px-3.5 py-2 rounded-xl border shadow-xl text-xs font-extrabold text-center ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 2500);
+    }
+
+    function openReceiptLightbox(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b || !b.receiptImg) return;
+      document.getElementById('lightbox-img').src = b.receiptImg;
+      openModal('lightbox-modal');
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        'قيد الحلاقة': 'bg-sapphire/20 border-sapphire/40 text-sapphire-light',
+        'بالانتظار': 'bg-amber-500/15 border-amber-500/35 text-amber-400',
+        'مكتمل': 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400',
+        'ملغي': 'bg-red-500/15 border-red-500/35 text-red-400'
+      };
+      return `<span class="px-1.5 py-0.5 rounded border text-[9.5px] font-bold ${map[status] || map['بالانتظار']}">${status}</span>`;
+    }
+
+    function escapeHTML(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function openModal(id) { const el = document.getElementById(id); if (el) { el.classList.remove('hidden'); el.scrollTop = 0; } }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+
+    function refreshAllViews() {
+      renderShopStatusUI();
+      renderWizardBarbers();
+      renderWizardServices();
+      updateLiveQueueSummary();
+    }
+
+    async function bootstrapApp() {
+      applyViewMode(localStorage.getItem(STORAGE_KEYS.VIEW_MODE) || 'auto');
+      await getStoredAdminHash();
+
+      document.getElementById('nav-logo-slot').innerHTML = getApprovedLogoSVG('nav', true);
+      document.getElementById('hero-logo-slot').innerHTML = getApprovedLogoSVG('hero', false);
+      document.getElementById('footer-logo-slot').innerHTML = getApprovedLogoSVG('footer', true);
+      document.getElementById('mock-qr-slot').innerHTML = getMockQRSVG();
+
+      loadState();
+      if (currentUser) {
+        if (currentUser.name) document.getElementById('booking-name').value = currentUser.name;
+        if (currentUser.phone) document.getElementById('booking-phone').value = currentUser.phone;
+      }
+
+      renderMiniGalleryStrip();
+      renderReminderPills();
+      renderAuthUI();
+      refreshAllViews();
+      goToStep(1);
+      initCloudSync();
+
+      if (window.location.hash === '#admin') {
+        openAdminLoginModal();
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrapApp);
+    else bootstrapApp();
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') openAdminLoginModal();
+    });
+
+    Object.assign(window, {
+      goToStep, toggleViewMode, openMyActiveTicket, chooseBarberAndNext, selectService, pickMiniStyle,
+      selectReminder, togglePaymentAccordion, setPaymentMethod, copyTransferNumber, handleReceiptUpload,
+      clearReceiptUpload, handleQueueBookingSubmit, openDigitalTicket, closeTicketModal, openMyBookings,
+      clientCancelBooking, openModal, closeModal, handleLogoSecretTap, openAdminLoginModal, handlePhoneLookup,
+      handleAdminLogin, handleSignOut, openAdminDashboard, closeAdminDashboard,
+      toggleShopOpenStatus, saveClosedMessage, updateAdminPasscode, setAdminBarberFilter, toggleBarberAvailability,
+      adminAdvanceTurn, adminAddDelay, adminSaveCustomTime, sendWhatsAppAlert, askDeleteBooking,
+      cancelDeleteBooking, confirmDeleteBooking, openWalkInModal, handleAddWalkIn, openReceiptLightbox,
+      requestBrowserNotifications, triggerTestNotification, hidePushBanner
+    });
+  </script>
+</body>
+</html>
